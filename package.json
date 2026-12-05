@@ -1,6 +1,6 @@
 {
   "name": "visualize-anything",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Turn any text into a page of words and moving, code-drawn pictures.",
   "license": "MIT",

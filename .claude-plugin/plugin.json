@@ -1,6 +1,6 @@
 {
   "name": "visualize-anything",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turn any text into a self-contained web page of words and moving, code-drawn pictures: a scrolling story, storybook, slide deck, pamphlet, checklist, poster or mixed piece.",
   "author": { "name": "Michael Collins Allers" },
   "homepage": "https://visualize-anything.bombadillo-ai.com",

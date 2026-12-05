@@ -65,7 +65,3 @@ Axelrod's phrase for why repetition changes everything is **"the shadow of the f
 ## The takeaway
 
 When each side's best move makes everyone worse off, don't blame the people; look at the structure. And the most reliable way out is to make the future matter: meet again, keep score, and be nice, retaliatory, forgiving and clear.
-
----
-
-*Facts to check before building: Merrill Flood and Melvin Dresher framed the game at RAND in 1950 and Albert Tucker gave it the prison story (not used in the text); Axelrod's tournaments (1980; book "The Evolution of Cooperation", 1984); Tit for Tat entered by Anatol Rapoport and won both tournaments; the four properties and "the shadow of the future" are Axelrod's.*
