@@ -1,0 +1,3 @@
+#!/usr/bin/env node
+// `va` on macOS and Linux (the plugin puts bin/ on the PATH). On Windows, run: node bin/va.mjs
+import(require("url").pathToFileURL(require("path").join(__dirname, "va.mjs")).href);

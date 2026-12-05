@@ -1,0 +1,13 @@
+{
+  "name": "visualize-anything",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn any text into a page of words and moving, code-drawn pictures.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.16.0"
+  }
+}

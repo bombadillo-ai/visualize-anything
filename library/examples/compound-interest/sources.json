@@ -1,0 +1,35 @@
+{
+ "note": "Sources for compound interest and the rule of 72. Quotes copied word for word from the live Wikipedia pages (fetched 3 Dec 2026).",
+ "sources": [
+  {
+   "id": "wiki-compound",
+   "claim": "Interest paid on the interest already earned is compound interest.",
+   "url": "https://en.wikipedia.org/wiki/Compound_interest",
+   "title": "Compound interest",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "is interest accumulated from a principal sum and previously accumulated interest",
+   "kind": "web"
+  },
+  {
+   "id": "wiki-rule72",
+   "claim": "Divide 72 by the yearly interest rate to estimate the years to double.",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72",
+   "title": "Rule of 72",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "The rule number (e.g., 72) is divided by the interest percentage per period (usually years)",
+   "kind": "web"
+  },
+  {
+   "id": "wiki-rule72-range",
+   "claim": "The rule of 72 is closest for rates between about 6% and 10%.",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72",
+   "title": "Rule of 72 (choice of rule)",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "It provides a good approximation for annual compounding, and for compounding at typical rates (from 6% to 10%)",
+   "kind": "web"
+  }
+ ]
+}

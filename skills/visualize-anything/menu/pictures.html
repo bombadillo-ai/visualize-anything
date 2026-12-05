@@ -1,0 +1,358 @@
+<style>
+.tx{--done:#1D9E75;--hi:#D85A30;--red:#E24B4A;--blue:#378ADD;--ink:var(--text-secondary);--soft:var(--border-strong);display:grid;gap:8px;padding:.5rem 0}
+.tx .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+.tx .card{background:var(--surface-1);border-radius:12px;padding:10px 12px 12px;display:grid;gap:2px;min-width:0;align-content:start}
+.tx svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.tx .t{font-size:15px;font-weight:500;color:var(--text-primary);display:flex;gap:8px;align-items:center}
+.tx .new{font-size:11px;font-weight:500;color:var(--hi);border:1px solid var(--hi);border-radius:var(--radius);padding:0 6px;line-height:16px}
+.tx .s{font-size:13px;color:var(--text-secondary);line-height:1.4}
+.tx .h{font-size:12px;color:var(--text-muted)}
+.tx .lab{font-size:13px;color:var(--text-secondary);padding-top:10px}
+.tx .hit{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+.tx .bar{transform-box:fill-box;transform-origin:bottom;animation:grow 1.2s ease-out both}
+.tx .bar:nth-child(2){animation-delay:.12s}.tx .bar:nth-child(3){animation-delay:.24s}.tx .bar:nth-child(4){animation-delay:.36s}
+.tx .ball{offset-path:path('M20 76 C60 6,120 6,160 76');animation:fly 2.4s ease-in-out infinite alternate}
+.tx .paused .ball{animation-play-state:paused}
+.tx .ring{transition:r .6s ease,cx .6s ease}
+.tx .route.draw{animation:draw 2.2s ease-in-out both}
+}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+</style>
+<div class="tx">
+<h2 class="sr-only">Kinds of picture grouped by the thinking they support, each matched to the content it explains: getting things done, stories and journeys, how things work, thinking it through, analogies and films, numbers, and words. A final group lists the pictures a kind can be drawn as.</h2>
+
+<div class="lab">Getting things done</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96" id="tx-check">
+<g class="hit"><rect x="14" y="10" width="16" height="16" rx="4" fill="var(--done)"/><path d="M18 18l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="40" y="15" width="96" height="6" rx="3" fill="var(--soft)"/></g>
+<g class="hit"><rect x="14" y="40" width="16" height="16" rx="4" fill="var(--done)"/><path d="M18 48l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="40" y="45" width="80" height="6" rx="3" fill="var(--soft)"/></g>
+<g class="hit"><rect x="14" y="70" width="16" height="16" rx="4" fill="none" stroke="var(--hi)" stroke-width="2"/><path d="M18 78l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0"/><rect x="40" y="75" width="104" height="6" rx="3" fill="var(--hi)" opacity=".55"/></g>
+</svg><span class="t">Checklist / road map</span><span class="s">Steps to get done</span><span class="h">Tick it off. Try it.</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g stroke="var(--soft)"><path d="M62 6 V90 M118 6 V90"/></g>
+<g font-size="9" fill="var(--text-muted)"><text x="14" y="14">Ann</text><text x="70" y="14">Ben</text><text x="126" y="14">You</text></g>
+<g fill="var(--ink)" fill-opacity=".22"><rect x="12" y="22" width="40" height="22" rx="2"/><rect x="12" y="50" width="40" height="22" rx="2"/><rect x="128" y="22" width="40" height="22" rx="2"/></g>
+<rect x="70" y="22" width="40" height="22" rx="2" fill="var(--hi)" fill-opacity=".55"/>
+</svg><span class="t">Action board</span><span class="s">Who does what, by when</span><span class="h">Tick a job</span></div>
+</div>
+
+<div class="lab">Stories and journeys</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96">
+<path d="M20 50 H160" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g fill="var(--surface-2)" stroke="var(--soft)"><rect x="8" y="26" width="36" height="30" rx="4"/><rect x="50" y="26" width="36" height="30" rx="4"/><rect x="136" y="26" width="36" height="30" rx="4"/></g>
+<rect x="93" y="22" width="38" height="36" rx="4" fill="var(--surface-2)" stroke="var(--hi)" stroke-width="2"/>
+<g stroke="var(--ink)" stroke-width="1.4" fill="none"><circle cx="20" cy="38" r="5"/><path d="M14 52q6-6 12 0"/><path d="M58 50l8-8 6 5 8-10"/><path d="M100 46h10m4 0h10M108 40l6 6-6 6"/><circle cx="154" cy="41" r="7"/><path d="M150 41l3 3 5-5"/></g>
+<g font-size="9" fill="var(--text-muted)"><text x="11" y="68">1</text><text x="53" y="68">2</text><text x="96" y="70" fill="var(--hi)">3</text><text x="139" y="68">4</text></g>
+<text x="8" y="88" font-size="9.5" fill="var(--text-muted)">problem</text><text x="93" y="88" font-size="9.5" fill="var(--hi)">the turn</text><text x="138" y="88" font-size="9.5" fill="var(--text-muted)">payoff</text>
+</svg><span class="t">Storyboard</span><span class="s">A story: how we got here</span><span class="h">Step through the frames</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96" id="tx-journey" class="hit">
+<g fill="none" stroke="var(--soft)"><path d="M10 70 q20-30 50-24 t40 30 q-30 18-90 4z"/><path d="M20 70 q16-18 38-14 t28 20"/><path d="M104 18 q30-14 62 6 q8 26-22 30 q-36 2-40-36z"/><path d="M116 24 q22-6 40 6 q2 14-18 16 q-20 0-22-22z"/></g>
+<path class="route" d="M14 84 C40 60,52 86,70 64 S96 30,112 48 S150 70,160 26" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="260" stroke-dashoffset="0" stroke-linecap="round"/>
+<g fill="var(--ink)"><circle cx="14" cy="84" r="3.5"/><circle cx="70" cy="64" r="3.5"/><circle cx="112" cy="48" r="3.5"/></g>
+<circle cx="160" cy="26" r="6" fill="var(--hi)"/><text x="148" y="14" font-size="9" fill="var(--hi)">here</text>
+</svg><span class="t">Journey map</span><span class="s">A path that winds through parts</span><span class="h">Click to draw the route</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96" id="tx-circle" class="hit">
+<circle cx="90" cy="54" r="34" fill="none" stroke="var(--soft)" stroke-width="1.5"/>
+<path d="M46 54 H134" stroke="var(--ink)" stroke-dasharray="3 3"/>
+<text x="138" y="57" font-size="8.5" fill="var(--text-muted)">threshold</text>
+<g class="stops" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.3"></g>
+<text x="90" y="10" font-size="9" fill="var(--text-muted)" text-anchor="middle">home</text>
+</svg><span class="t">Circle journey</span><span class="s">Out, through, and back changed</span><span class="h">Click to step around the loop</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<path d="M10 56 H170" stroke="var(--soft)" stroke-width="2"/>
+<g fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.5"><circle cx="30" cy="56" r="5"/><circle cx="72" cy="56" r="5"/><circle cx="150" cy="56" r="5"/></g>
+<circle cx="112" cy="56" r="6" fill="var(--hi)"/><path d="M112 50 V26 h24 l-5 5 5 5 h-24" fill="var(--hi)" fill-opacity=".3" stroke="var(--hi)"/>
+<text x="22" y="78" font-size="9" fill="var(--text-muted)">Mon</text><text x="104" y="78" font-size="9" fill="var(--hi)">Wed</text>
+</svg><span class="t">Timeline</span><span class="s">Dates, a schedule, history</span><span class="h">Click an event</span></div>
+</div>
+
+<div class="lab">How things work</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96">
+<defs><marker id="tx-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect x="8" y="36" width="38" height="24" rx="5" fill="var(--surface-2)" stroke="var(--soft)"/>
+<path d="M88 30 L106 48 L88 66 L70 48 Z" fill="var(--surface-2)" stroke="var(--hi)" stroke-width="2"/>
+<rect x="132" y="10" width="40" height="24" rx="5" fill="var(--surface-2)" stroke="var(--soft)"/><rect x="132" y="62" width="40" height="24" rx="5" fill="var(--surface-2)" stroke="var(--soft)"/>
+<g stroke="var(--ink)" stroke-width="1.3" fill="none"><path d="M46 48 H68" marker-end="url(#tx-a)"/><path d="M106 48 H118 V22 H130" marker-end="url(#tx-a)"/><path d="M106 48 H118 V74 H130" marker-end="url(#tx-a)"/></g>
+<text x="88" y="51" font-size="10" text-anchor="middle" fill="var(--hi)">?</text><text x="121" y="18" font-size="8.5" fill="var(--text-muted)">yes</text><text x="121" y="88" font-size="8.5" fill="var(--text-muted)">no</text>
+</svg><span class="t">Flowchart</span><span class="s">A process, decisions, branches</span><span class="h">Click a step, follow a branch</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96" id="tx-motion" class="hit">
+<path d="M20 76 C60 6,120 6,160 76" fill="none" stroke="var(--soft)" stroke-dasharray="3 4"/>
+<circle cx="20" cy="76" r="4" fill="var(--soft)"/><circle cx="160" cy="76" r="4" fill="var(--soft)"/>
+<circle class="ball" r="8" fill="var(--hi)" cx="0" cy="0" style="transform:translate(90px,24px)"/>
+<text x="20" y="92" font-size="9" fill="var(--text-muted)" text-anchor="middle">before</text><text x="160" y="92" font-size="9" fill="var(--text-muted)" text-anchor="middle">after</text>
+</svg><span class="t">A little motion</span><span class="s">Something that moves or changes</span><span class="h">Click to pause or play</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g stroke="var(--soft)" fill="var(--surface-2)"><path d="M40 82 L90 90 L140 82 L90 74 Z"/><path d="M40 66 L90 74 L140 66 L90 58 Z"/><path d="M40 50 L90 58 L140 50 L90 42 Z"/></g>
+<path d="M40 30 L90 38 L140 30 L90 22 Z" fill="var(--hi)" fill-opacity=".45" stroke="var(--hi)"/>
+</svg><span class="t">Layered stack</span><span class="s">What sits on what</span><span class="h">Click a layer</span></div>
+</div>
+
+<div class="lab">Thinking it through: pictures that are also ways to analyze</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96" id="tx-sets" class="hit">
+<circle class="ring" cx="70" cy="48" r="38" fill="var(--ink)" fill-opacity=".08" stroke="var(--soft)"/>
+<circle class="ring" cx="110" cy="48" r="38" fill="var(--ink)" fill-opacity=".08" stroke="var(--soft)"/>
+<clipPath id="tx-clip"><circle class="ring" cx="70" cy="48" r="38"/></clipPath>
+<circle class="ring" cx="110" cy="48" r="38" fill="var(--hi)" fill-opacity=".45" clip-path="url(#tx-clip)"/>
+<text x="40" y="52" font-size="10" fill="var(--text-muted)">A</text><text x="134" y="52" font-size="10" fill="var(--text-muted)">B</text>
+</svg><span class="t">Sets</span><span class="s">Overlap: what's ruled in or out</span><span class="h">Click: each claim narrows the set</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<defs><marker id="tx-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<g stroke="var(--ink)" stroke-width="1.2"><path d="M14 46 H166" marker-start="url(#tx-b)" marker-end="url(#tx-b)"/><path d="M90 6 V88" marker-start="url(#tx-b)" marker-end="url(#tx-b)"/></g>
+<g font-size="8.5" fill="var(--text-muted)"><text x="14" y="56">rigid</text><text x="166" y="56" text-anchor="end">fluid</text><text x="94" y="12">active</text><text x="94" y="90">reactive</text></g>
+<g fill="var(--ink)" fill-opacity=".55"><circle cx="40" cy="20" r="3.5"/><circle cx="142" cy="18" r="3.5"/><circle cx="58" cy="51" r="3.5"/></g>
+<g font-size="8.5" fill="var(--text-secondary)"><text x="46" y="23">Fortress</text><text x="136" y="30" text-anchor="end">Acrobat</text><text x="32" y="64">General</text></g>
+<ellipse cx="136" cy="70" rx="22" ry="12" fill="var(--hi)" fill-opacity=".18" stroke="var(--hi)" stroke-width="1.5"/>
+<text x="136" y="73" font-size="8.5" fill="var(--hi)" text-anchor="middle">Jelly</text>
+</svg><span class="t">Quadrant chart</span><span class="s">Two cross-cutting distinctions</span><span class="h">Place things by how far along each axis</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="var(--surface-2)" stroke="var(--soft)"><rect x="40" y="8" width="56" height="38"/><rect x="40" y="46" width="56" height="38"/><rect x="96" y="46" width="56" height="38"/></g>
+<rect x="96" y="8" width="56" height="38" fill="var(--hi)" fill-opacity=".25" stroke="var(--hi)" stroke-width="1.5"/>
+<g font-size="12" text-anchor="middle" fill="var(--text-secondary)"><text x="68" y="31">+ &minus;</text><text x="68" y="69">&minus; &minus;</text><text x="124" y="69">&minus; +</text></g>
+<text x="124" y="31" font-size="12" text-anchor="middle" fill="var(--hi)">+ +</text>
+<g font-size="8.5" fill="var(--text-muted)"><text x="36" y="30" text-anchor="end">good</text><text x="96" y="94" text-anchor="middle">cheap</text></g>
+</svg><span class="t">2&times;2 matrix</span><span class="s">Options scored on two qualities</span><span class="h">Pick a box</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96" id="tx-ab" class="hit">
+<rect class="pa" x="10" y="10" width="70" height="76" rx="6" fill="var(--surface-2)" stroke="var(--hi)" stroke-width="2"/>
+<rect class="pb" x="100" y="10" width="70" height="76" rx="6" fill="var(--surface-2)" stroke="var(--soft)"/>
+<g fill="var(--soft)"><rect x="20" y="34" width="50" height="5" rx="2.5"/><rect x="20" y="46" width="40" height="5" rx="2.5"/><rect x="20" y="58" width="46" height="5" rx="2.5"/><rect x="110" y="34" width="50" height="5" rx="2.5"/><rect x="110" y="46" width="30" height="5" rx="2.5"/><rect x="110" y="58" width="44" height="5" rx="2.5"/></g>
+<g font-size="11" font-weight="500"><text class="la" x="20" y="25" fill="var(--hi)">A</text><text class="lb" x="110" y="25" fill="var(--text-secondary)">B</text></g>
+<text x="90" y="52" font-size="9" fill="var(--text-muted)" text-anchor="middle">vs</text>
+<path class="win" d="M62 17l3 3 6-6" stroke="var(--hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg><span class="t">Side-by-side</span><span class="s">Two things, head to head</span><span class="h">Click to pick the winner</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="8" y="14" width="50" height="70" rx="6" fill="var(--surface-2)" stroke="var(--soft)"/>
+<rect x="65" y="10" width="50" height="78" rx="6" fill="var(--surface-2)" stroke="var(--hi)" stroke-width="2"/>
+<rect x="122" y="14" width="50" height="70" rx="6" fill="var(--surface-2)" stroke="var(--soft)"/>
+<g font-size="10" font-weight="500" text-anchor="middle"><text x="33" y="30" fill="var(--text-secondary)">Cheap</text><text x="90" y="27" fill="var(--hi)">Middle</text><text x="147" y="30" fill="var(--text-secondary)">Best</text></g>
+<g font-size="10" fill="var(--text-secondary)" text-anchor="middle"><text x="33" y="48">+ fast</text><text x="33" y="62">&minus; thin</text><text x="90" y="46">+ fair</text><text x="90" y="60">+ solid</text><text x="147" y="48">+ rich</text><text x="147" y="62">&minus; slow</text></g>
+<path d="M82 76l5 5 10-10" stroke="var(--hi)" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg><span class="t">Option cards <span class="new">new</span></span><span class="s">Several options, their trade-offs</span><span class="h">Pick one</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g stroke="var(--soft)" stroke-width="1.4" fill="none"><path d="M30 22 L80 46 L130 18 M80 46 L66 76 M80 46 L150 66"/></g>
+<g fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"><circle cx="30" cy="22" r="7"/><circle cx="130" cy="18" r="7"/><circle cx="66" cy="76" r="6"/><circle cx="150" cy="66" r="7"/></g>
+<circle cx="80" cy="46" r="9" fill="var(--hi)"/>
+</svg><span class="t">Idea map</span><span class="s">Ideas and how they relate</span><span class="h">Click an idea to light its links</span></div>
+</div>
+
+<div class="lab">Analogies and films</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96" id="tx-turk" class="hit">
+<g fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.3"><rect x="40" y="38" width="100" height="44" rx="3"/></g>
+<g fill="var(--ink)" fill-opacity=".35"><rect x="46" y="32" width="8" height="6"/><rect x="62" y="32" width="8" height="6"/><rect x="78" y="32" width="8" height="6"/><rect x="94" y="32" width="8" height="6"/><rect x="110" y="32" width="8" height="6"/><rect x="126" y="32" width="8" height="6"/></g>
+<path d="M44 38 H136" stroke="var(--ink)" stroke-width="1.3"/>
+<path d="M132 32 V12 L106 20" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><circle cx="104" cy="22" r="3" fill="var(--ink)"/>
+<g fill="var(--ink)"><circle cx="48" cy="86" r="3"/><circle cx="132" cy="86" r="3"/></g>
+<g class="works" fill="none" stroke="var(--ink)" stroke-width="1.3"><circle cx="70" cy="60" r="11" stroke-dasharray="3 2"/><circle cx="92" cy="56" r="7" stroke-dasharray="2 2"/><circle cx="112" cy="64" r="9" stroke-dasharray="3 2"/></g>
+<g class="player" opacity="0"><circle cx="86" cy="52" r="6" fill="var(--hi)"/><path d="M74 80 q12-22 24 0 z" fill="var(--hi)"/><path d="M98 66 L112 58" stroke="var(--hi)" stroke-width="2" stroke-linecap="round"/></g>
+</svg><span class="t">Analogy</span><span class="s">Like something you already know</span><span class="h">Click for the reveal</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="20" y="12" width="140" height="72" rx="4" fill="var(--ink)" fill-opacity=".14" stroke="var(--soft)"/>
+<g fill="var(--surface-2)"><rect x="28" y="16" width="8" height="6" rx="1"/><rect x="48" y="16" width="8" height="6" rx="1"/><rect x="68" y="16" width="8" height="6" rx="1"/><rect x="88" y="16" width="8" height="6" rx="1"/><rect x="108" y="16" width="8" height="6" rx="1"/><rect x="128" y="16" width="8" height="6" rx="1"/><rect x="148" y="16" width="6" height="6" rx="1"/><rect x="28" y="74" width="8" height="6" rx="1"/><rect x="48" y="74" width="8" height="6" rx="1"/><rect x="68" y="74" width="8" height="6" rx="1"/><rect x="88" y="74" width="8" height="6" rx="1"/><rect x="108" y="74" width="8" height="6" rx="1"/><rect x="128" y="74" width="8" height="6" rx="1"/><rect x="148" y="74" width="6" height="6" rx="1"/></g>
+<rect x="34" y="28" width="112" height="40" rx="2" fill="var(--surface-2)" stroke="var(--soft)"/>
+<path d="M84 38 L84 58 L101 48 Z" fill="var(--hi)"/>
+</svg><span class="t">Short film</span><span class="s">The catch-all little movie</span><span class="h">Play, pause</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="40" y="6" width="100" height="84" rx="3" fill="var(--surface-2)" stroke="var(--soft)" stroke-width="1.4"/>
+<rect x="46" y="12" width="88" height="11" rx="2" fill="var(--ink)" fill-opacity=".7"/><rect x="46" y="73" width="88" height="11" rx="2" fill="var(--hi)"/>
+<g fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"><circle cx="90" cy="42" r="9"/><path d="M90 51 V64 M90 55 L78 60 M90 55 L102 50 M90 64 L82 70 M90 64 L98 70"/><path d="M86 41h.1M94 41h.1M86 46q4 3 8 0"/></g>
+<g fill="#fff"><rect x="52" y="16" width="40" height="3" rx="1.5"/><rect x="52" y="77" width="64" height="3" rx="1.5"/></g>
+</svg><span class="t">Meme <span class="new">new</span></span><span class="s">A familiar picture, a caption</span><span class="h">The caption carries the joke</span></div>
+</div>
+
+<div class="lab">Numbers</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96">
+<path d="M16 84 H168" stroke="var(--soft)"/>
+<g><rect class="bar" x="26" y="50" width="22" height="34" rx="3" fill="var(--ink)" fill-opacity=".35"/><rect class="bar" x="60" y="36" width="22" height="48" rx="3" fill="var(--ink)" fill-opacity=".35"/><rect class="bar" x="94" y="58" width="22" height="26" rx="3" fill="var(--ink)" fill-opacity=".35"/><rect class="bar" x="128" y="14" width="22" height="70" rx="3" fill="var(--hi)"/></g>
+<text x="139" y="10" font-size="9" text-anchor="middle" fill="var(--hi)">$4,200</text>
+</svg><span class="t">Graphs and charts</span><span class="s">Amounts, comparisons, a trend</span><span class="h">The bars grow into place</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g stroke="var(--surface-1)" stroke-width="2"><rect x="14" y="12" width="25" height="18" fill="var(--ink)" fill-opacity="0.1"/><rect x="39" y="12" width="25" height="18" fill="var(--ink)" fill-opacity="0.18"/><rect x="64" y="12" width="25" height="18" fill="var(--ink)" fill-opacity="0.3"/><rect x="89" y="12" width="25" height="18" fill="var(--ink)" fill-opacity="0.22"/><rect x="114" y="12" width="25" height="18" fill="var(--ink)" fill-opacity="0.12"/><rect x="139" y="12" width="25" height="18" fill="var(--ink)" fill-opacity="0.08"/><rect x="14" y="30" width="25" height="18" fill="var(--ink)" fill-opacity="0.16"/><rect x="39" y="30" width="25" height="18" fill="var(--ink)" fill-opacity="0.35"/><rect x="64" y="30" width="25" height="18" fill="var(--ink)" fill-opacity="0.55"/><rect x="89" y="30" width="25" height="18" fill="var(--ink)" fill-opacity="0.4"/><rect x="114" y="30" width="25" height="18" fill="var(--ink)" fill-opacity="0.2"/><rect x="139" y="30" width="25" height="18" fill="var(--ink)" fill-opacity="0.12"/><rect x="14" y="48" width="25" height="18" fill="var(--ink)" fill-opacity="0.12"/><rect x="39" y="48" width="25" height="18" fill="var(--ink)" fill-opacity="0.28"/><rect x="64" y="48" width="25" height="18" fill="var(--ink)" fill-opacity="0.5"/><rect x="89" y="48" width="25" height="18" fill="var(--hi)" fill-opacity="0.9"/><rect x="114" y="48" width="25" height="18" fill="var(--ink)" fill-opacity="0.35"/><rect x="139" y="48" width="25" height="18" fill="var(--ink)" fill-opacity="0.14"/><rect x="14" y="66" width="25" height="18" fill="var(--ink)" fill-opacity="0.08"/><rect x="39" y="66" width="25" height="18" fill="var(--ink)" fill-opacity="0.14"/><rect x="64" y="66" width="25" height="18" fill="var(--ink)" fill-opacity="0.22"/><rect x="89" y="66" width="25" height="18" fill="var(--ink)" fill-opacity="0.3"/><rect x="114" y="66" width="25" height="18" fill="var(--ink)" fill-opacity="0.18"/><rect x="139" y="66" width="25" height="18" fill="var(--ink)" fill-opacity="0.1"/></g><g font-size="8.5" fill="var(--text-muted)"><text x="14" y="92">Mon</text><text x="139" y="92" text-anchor="end">Sun</text></g>
+</svg><span class="t">Heat map <span class="new">new</span></span><span class="s">Where the amounts pile up</span><span class="h">Colour shows how much</span></div>
+</div>
+
+<div class="lab">Words</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="var(--soft)"><rect x="12" y="12" width="150" height="6" rx="3"/><rect x="12" y="30" width="34" height="6" rx="3"/><rect x="12" y="48" width="70" height="6" rx="3"/><rect x="12" y="66" width="140" height="6" rx="3"/></g>
+<rect x="52" y="30" width="44" height="6" rx="3" fill="var(--red)" fill-opacity=".45"/><path d="M50 33 H98" stroke="var(--red)" stroke-width="1.6"/>
+<rect x="102" y="28" width="58" height="9" rx="2" fill="var(--blue)" fill-opacity=".18"/><rect x="104" y="30" width="54" height="6" rx="3" fill="var(--blue)"/><path d="M104 40 H158" stroke="var(--blue)" stroke-width="1.2"/>
+<rect x="88" y="46" width="64" height="9" rx="2" fill="var(--blue)" fill-opacity=".18"/><rect x="90" y="48" width="60" height="6" rx="3" fill="var(--blue)"/><path d="M90 58 H150" stroke="var(--blue)" stroke-width="1.2"/>
+<text x="12" y="90" font-size="8.5" fill="var(--red)">cut</text><text x="34" y="90" font-size="8.5" fill="var(--blue)">added</text>
+</svg><span class="t">Redline</span><span class="s">A draft and its changes</span><span class="h">Show or hide the changes</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<path d="M118 6 V90" stroke="var(--soft)" stroke-dasharray="2 3"/>
+<g fill="var(--soft)"><rect x="10" y="12" width="98" height="6" rx="3"/><rect x="10" y="28" width="28" height="6" rx="3"/><rect x="74" y="28" width="34" height="6" rx="3"/><rect x="10" y="44" width="92" height="6" rx="3"/><rect x="10" y="60" width="98" height="6" rx="3"/><rect x="10" y="76" width="60" height="6" rx="3"/></g>
+<rect x="42" y="28" width="28" height="6" rx="3" fill="var(--ink)"/>
+<ellipse cx="56" cy="31" rx="20" ry="9" fill="none" stroke="var(--hi)" stroke-width="1.6" transform="rotate(-4 56 31)"/>
+<path d="M76 28 Q100 14 124 20" fill="none" stroke="var(--hi)" stroke-width="1.4"/>
+<g font-family="var(--font-voice)" font-style="italic" font-size="10" fill="var(--hi)"><text x="124" y="24">develop</text><text x="124" y="36">this?</text></g>
+</svg><span class="t">Margin notes</span><span class="s">Comments on the polished version</span><span class="h">Click a note to see what it points at</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<text x="10" y="34" font-family="var(--font-voice)" font-size="30" fill="var(--soft)">&ldquo;</text>
+<g fill="var(--soft)"><rect x="28" y="22" width="132" height="6" rx="3"/><rect x="28" y="38" width="40" height="6" rx="3"/><rect x="128" y="38" width="32" height="6" rx="3"/><rect x="28" y="54" width="110" height="6" rx="3"/></g>
+<rect x="70" y="35" width="56" height="12" rx="3" fill="var(--hi)" fill-opacity=".3"/><rect x="74" y="38" width="48" height="6" rx="3" fill="var(--hi)"/>
+<rect x="28" y="72" width="40" height="5" rx="2.5" fill="var(--ink)" fill-opacity=".4"/>
+</svg><span class="t">Key words</span><span class="s">A quote that matters word for word</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="var(--surface-2)" stroke="var(--soft)" stroke-width="1.3"><rect x="8" y="10" width="76" height="40" rx="5"/><rect x="96" y="10" width="76" height="40" rx="5"/><rect x="8" y="58" width="164" height="30" rx="5"/></g>
+<rect x="96" y="10" width="76" height="12" rx="5" fill="var(--hi)" fill-opacity=".5"/><rect x="8" y="10" width="76" height="12" rx="5" fill="var(--ink)" fill-opacity=".2"/><rect x="8" y="58" width="164" height="11" rx="5" fill="var(--done)" fill-opacity=".35"/>
+<g fill="var(--soft)"><rect x="14" y="29" width="56" height="5" rx="2.5"/><rect x="14" y="39" width="40" height="5" rx="2.5"/><rect x="102" y="29" width="50" height="5" rx="2.5"/><rect x="102" y="39" width="58" height="5" rx="2.5"/><rect x="14" y="76" width="70" height="5" rx="2.5"/><rect x="96" y="76" width="60" height="5" rx="2.5"/></g>
+</svg><span class="t">Boxes and groups <span class="new">new</span></span><span class="s">Related points, boxed and coloured</span><span class="h">The workhorse for plain text</span></div>
+</div>
+
+<div class="lab">Rules and open questions</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96">
+<path d="M90 8 C134 8,166 28,166 50 C166 74,132 90,90 90 C48 90,14 74,14 50 C14 28,46 8,90 8 Z" fill="var(--done)" fill-opacity=".1" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+<g stroke="var(--done)" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M56 40l4 4 8-8"/><path d="M98 34l4 4 8-8"/><path d="M76 62l4 4 8-8"/></g>
+<g stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l8 8M12 12l-8 8"/><path d="M166 4l8 8M174 4l-8 8"/><path d="M168 82l8 8M176 82l-8 8"/></g>
+</svg><span class="t">Rules and limits</span><span class="s">What it is, and isn't</span><span class="h">Limits, rules and exceptions</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="var(--surface-2)" stroke="var(--soft)"><rect x="10" y="10" width="48" height="76" rx="4"/><rect x="66" y="10" width="48" height="76" rx="4"/><rect x="122" y="10" width="48" height="76" rx="4"/></g>
+<g font-size="8.5" fill="var(--text-muted)"><text x="14" y="21">decided</text><text x="70" y="21">changed</text><text x="126" y="21">open</text></g>
+<g fill="var(--done)" fill-opacity=".55"><rect x="16" y="28" width="36" height="14" rx="2"/><rect x="16" y="48" width="36" height="14" rx="2"/></g>
+<rect x="72" y="28" width="36" height="14" rx="2" fill="var(--ink)" fill-opacity=".25"/>
+<g fill="var(--hi)" fill-opacity=".55"><rect x="128" y="28" width="36" height="14" rx="2"/><rect x="128" y="48" width="36" height="14" rx="2"/><rect x="128" y="68" width="36" height="14" rx="2"/></g>
+<text x="146" y="79" font-size="10" fill="#fff" text-anchor="middle">?</text>
+</svg><span class="t">Decided and still open</span><span class="s">Where a talk left things</span><span class="h">Where a discussion left things</span></div>
+</div>
+
+<div class="lab">Pictures: what a kind can be drawn as</div>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="10" y="30" width="160" height="58" rx="4" fill="var(--surface-2)" stroke="var(--soft)"/>
+<path d="M30 12 H150 L158 22 L150 32 H30 L22 22 Z" fill="var(--hi)" fill-opacity=".45" stroke="var(--hi)" stroke-width="1.4"/>
+<g fill="var(--ink)" fill-opacity=".55"><rect x="60" y="19" width="60" height="5" rx="2.5"/></g>
+<g stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"><circle cx="40" cy="58" r="8"/><path d="M40 50v-5M34 52l-3-3M46 52l3-3"/><path d="M52 58 q14-6 24 4" marker-end="none"/><path d="M72 58l5 4-6 3"/><path d="M96 54 l6 12 -12 0z"/><path d="M122 48 l3 8 8 0 -6 5 2 8 -7-5 -7 5 2-8 -6-5 8 0z"/></g>
+<g fill="var(--soft)"><rect x="24" y="76" width="50" height="4" rx="2"/><rect x="100" y="76" width="56" height="4" rx="2"/></g>
+</svg><span class="t">Sketchnote</span><span class="s">Hand-drawn notes with doodles</span><span class="h">Can carry: idea map, checklist, key words</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="30" y="6" width="120" height="84" rx="4" fill="var(--surface-2)" stroke="var(--soft)" stroke-width="1.4"/>
+<g fill="var(--ink)" fill-opacity=".5"><circle cx="30" cy="18" r="3"/><circle cx="30" cy="34" r="3"/><circle cx="30" cy="50" r="3"/><circle cx="30" cy="66" r="3"/><circle cx="30" cy="82" r="3"/></g>
+<g fill="var(--soft)"><rect x="44" y="16" width="86" height="5" rx="2.5"/><rect x="44" y="32" width="30" height="5" rx="2.5"/><rect x="44" y="48" width="70" height="5" rx="2.5"/><rect x="44" y="64" width="40" height="5" rx="2.5"/></g>
+<path d="M72 31 H108" stroke="var(--red)" stroke-width="1.8"/><rect x="78" y="29" width="30" height="5" rx="2.5" fill="var(--red)" fill-opacity=".4"/>
+<g font-family="var(--font-voice)" font-style="italic" font-size="9" fill="var(--hi)"><text x="94" y="60">? develop</text></g><ellipse cx="64" cy="50" rx="24" ry="7" fill="none" stroke="var(--hi)" stroke-width="1.5"/>
+</svg><span class="t">Redline notebook</span><span class="s">Edits and notes</span><span class="h">Can carry: redline, margin notes, key words</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g stroke="var(--ink)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 90 H172" stroke="var(--soft)"/><path d="M10 26 L52 38"/><circle cx="14" cy="18" r="5" fill="var(--hi)" stroke="var(--hi)"/>
+<path d="M60 52 q10-12 20 0 t20 0"/><path d="M56 44 V64"/>
+<rect x="106" y="62" width="8" height="26"/><rect x="120" y="62" width="8" height="26"/><path d="M134 88 L152 70" />
+<path d="M150 40 q-10 4 -8 18 h24 q2-14 -8-18 z"/><path d="M158 40 v-8"/>
+<path d="M78 58 L70 90 H84"/></g>
+<path d="M60 70 l8 8" stroke="var(--hi)" stroke-width="1.6" stroke-linecap="round"/>
+</svg><span class="t">Rube Goldberg machine</span><span class="s">One thing triggers the next</span><span class="h">Can carry: flowchart, steps, cause and effect</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="14" y="14" width="152" height="72" rx="8" fill="var(--surface-2)" stroke="var(--soft)" stroke-width="1.4"/>
+<path d="M30 62 q0-26 40-26 h40 q40 0 40 26" fill="none" stroke="var(--soft)" stroke-width="1"/>
+<path d="M22 44 H158" stroke="var(--ink)" stroke-width="1.2"/>
+<g stroke="var(--ink)" stroke-width="1"><path d="M30 40v8M46 42v6M62 40v8M78 42v6M94 40v8M110 42v6M126 40v8M142 42v6"/></g>
+<path d="M104 56 L112 34" stroke="var(--hi)" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="52" cy="72" r="8" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="128" cy="72" r="8" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M52 66v6M128 66v6" stroke="var(--hi)" stroke-width="1.4"/>
+</svg><span class="t">Radio dial</span><span class="s">Tune along a scale</span><span class="h">Can carry: quadrant chart, scales, timeline</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="10" y="8" width="160" height="80" rx="3" fill="var(--ink)" fill-opacity=".85" stroke="var(--soft)" stroke-width="3"/>
+<g fill="none" stroke="#f5f2ea" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".85"><path d="M26 28 H90"/><path d="M26 42 q10-6 20 0 t20 0"/><circle cx="130" cy="40" r="14"/><path d="M26 62 H70 M60 56 l10 6 -10 6"/></g>
+<path d="M104 70 L156 70" stroke="var(--hi)" stroke-width="2" stroke-linecap="round"/><path d="M118 28 l24 24" stroke="var(--hi)" stroke-width="1.6" stroke-linecap="round" opacity="0"/><rect x="150" y="80" width="12" height="4" rx="1" fill="#f5f2ea" opacity=".8"/>
+</svg><span class="t">Chalkboard</span><span class="s">Teacher-style explaining</span><span class="h">Can carry: flowchart, sets, layered stack</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"><circle cx="46" cy="40" r="10"/><path d="M46 50 V70 M46 56 L32 64 M46 56 L60 48 M46 70 L36 88 M46 70 L58 88"/><path d="M42 38h.1M50 38h.1M42 44q4 3 8 0"/></g>
+<path d="M76 14 h84 a6 6 0 0 1 6 6 v26 a6 6 0 0 1 -6 6 h-62 l-10 10 l0 -10 h-12 a6 6 0 0 1 -6 -6 v-26 a6 6 0 0 1 6 -6 z" fill="var(--surface-2)" stroke="var(--hi)" stroke-width="1.6"/>
+<g fill="var(--soft)"><rect x="84" y="24" width="72" height="5" rx="2.5"/><rect x="84" y="36" width="48" height="5" rx="2.5"/></g>
+</svg><span class="t">Stick cartoon</span><span class="s">Simple figures with speech</span><span class="h">Can carry: analogy, storyboard, a talk</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.6"><rect x="8" y="8" width="70" height="42"/><rect x="84" y="8" width="88" height="42"/><rect x="8" y="56" width="108" height="34"/><rect x="122" y="56" width="50" height="34"/></g>
+<circle cx="30" cy="30" r="8" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M30 38 V46" stroke="var(--ink)" stroke-width="1.4"/>
+<path d="M96 40 L128 20 L150 36" fill="var(--hi)" fill-opacity=".3" stroke="var(--hi)" stroke-width="1.4"/>
+<rect x="14" y="62" width="48" height="12" rx="6" fill="var(--surface-2)" stroke="var(--soft)"/><g fill="var(--soft)"><rect x="20" y="66" width="30" height="3" rx="1.5"/></g>
+<path d="M136 72 l8 -8 8 8 z" fill="var(--ink)" fill-opacity=".4"/>
+</svg><span class="t">Comic panels</span><span class="s">Story in boxes</span><span class="h">Can carry: storyboard, timeline, journey map</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<path d="M10 20 L62 12 L118 22 L170 12 V78 L118 88 L62 78 L10 86 Z" fill="var(--surface-2)" stroke="var(--soft)" stroke-width="1.4"/>
+<path d="M62 12 V78 M118 22 V88" stroke="var(--soft)" stroke-width="1"/>
+<path d="M22 66 C40 40,70 70,92 46 S140 30,154 24" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+<path d="M22 30 q10-8 20 0" fill="none" stroke="var(--soft)"/><g fill="var(--ink)" fill-opacity=".3"><circle cx="92" cy="46" r="3"/></g>
+<path d="M154 12 a7 7 0 0 1 7 7 c0 6 -7 12 -7 12 c0 0 -7 -6 -7 -12 a7 7 0 0 1 7 -7z" fill="var(--hi)"/><circle cx="154" cy="19" r="2.5" fill="#fff"/>
+</svg><span class="t">Map</span><span class="s">A route with pins</span><span class="h">Can carry: journey map, timeline, idea map</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 70 H70 L100 40 H168" stroke="var(--hi)"/><path d="M40 20 V50 L70 70 L100 90 H168" stroke="var(--ink)" stroke-opacity=".5"/></g>
+<g fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.8"><circle cx="24" cy="70" r="4.5"/><circle cx="52" cy="70" r="4.5"/><circle cx="118" cy="40" r="4.5"/><circle cx="148" cy="40" r="4.5"/><circle cx="40" cy="34" r="4.5"/><circle cx="130" cy="90" r="4.5"/></g>
+<circle cx="70" cy="70" r="7" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2.2"/>
+</svg><span class="t">Subway diagram</span><span class="s">Lines, stops and interchanges</span><span class="h">Can carry: journey map, timeline, idea map</span></div>
+
+<div class="card"><svg viewBox="0 0 180 96">
+<rect x="10" y="10" width="160" height="76" rx="3" fill="var(--ink)" fill-opacity=".14" stroke="var(--soft)"/>
+<path d="M10 70 q40-30 80-8 t80-14 V86 H10Z" fill="var(--ink)" fill-opacity=".18"/><circle cx="132" cy="30" r="10" fill="var(--hi)" fill-opacity=".3"/>
+<g fill="none" stroke="var(--hi)" stroke-width="1.4" stroke-linecap="round"><path d="M44 62 L44 44"/><path d="M132 40 V54"/><path d="M92 62 L72 28"/></g>
+<g font-family="var(--font-voice)" font-style="italic" font-size="10" fill="var(--hi)"><text x="26" y="40">the gap</text><text x="108" y="66">sun</text><text x="62" y="24">here</text></g>
+</svg><span class="t">Labelled still</span><span class="s">Frame with hand labels</span><span class="h">Can carry: any kind, from a reel frame</span></div>
+</div>
+</div>
+<p style="font-size:13px;color:var(--text-secondary);margin:12px 0 0">Some of the small drawings can be clicked to play with. Any picture type can be drawn in any look, still or moving.</p>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" onclick="sendPrompt('Visualize Anything: back to the menu')">Back to the menu ↗</button><button type="button" onclick="sendPrompt('Visualize Anything: I want to visualize a document')">Visualize a document ↗</button></div>
+<script>
+(function(){
+var c=document.getElementById('tx-check');
+function restate(){var found=false;[].slice.call(c.querySelectorAll('.hit')).forEach(function(r){var b=r.querySelector('rect'),l=r.querySelectorAll('rect')[1],d=b.getAttribute('fill')==='var(--done)';
+if(d){l.setAttribute('fill','var(--soft)');l.setAttribute('opacity','1');}
+else if(!found){found=true;b.setAttribute('stroke','var(--hi)');l.setAttribute('fill','var(--hi)');l.setAttribute('opacity','.55');}
+else{b.setAttribute('stroke','var(--soft)');l.setAttribute('fill','var(--soft)');l.setAttribute('opacity','1');}});}
+c.querySelectorAll('.hit').forEach(function(g){g.addEventListener('click',function(){
+var box=g.querySelector('rect'),tick=g.querySelector('path'),on=box.getAttribute('fill')==='var(--done)';
+if(on){box.setAttribute('fill','none');box.setAttribute('stroke-width','2');tick.setAttribute('opacity','0');}
+else{box.setAttribute('fill','var(--done)');box.removeAttribute('stroke');tick.setAttribute('opacity','1');}
+restate();});});
+var s=document.getElementById('tx-sets'),step=0,rings=s.querySelectorAll('.ring');
+s.addEventListener('click',function(){step=(step+1)%3;var r=[38,30,22][step],d=[20,14,8][step];
+rings.forEach(function(el){var left=+el.getAttribute('cx')<90;el.setAttribute('r',r);el.setAttribute('cx',left?90-d:90+d);});});
+var m=document.getElementById('tx-motion');m.addEventListener('click',function(){m.classList.toggle('paused');});
+var b=m.querySelector('.ball');if(window.CSS&&CSS.supports&&CSS.supports('offset-path',"path('M0 0')")&&!matchMedia('(prefers-reduced-motion: reduce)').matches){b.style.transform='none';}
+var j=document.getElementById('tx-journey'),route=j.querySelector('.route');
+j.addEventListener('click',function(){route.classList.remove('draw');void route.getBoundingClientRect();route.classList.add('draw');});
+var circ=document.getElementById('tx-circle'),stops=circ.querySelector('.stops'),n=8,cur=4,ns='http://www.w3.org/2000/svg',dots=[];
+for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n,d=document.createElementNS(ns,'circle');d.setAttribute('cx',(90+34*Math.cos(a)).toFixed(1));d.setAttribute('cy',(54+34*Math.sin(a)).toFixed(1));d.setAttribute('r',i===0?5:3.5);stops.appendChild(d);dots.push(d);}
+function paint(){dots.forEach(function(d,i){var on=i===cur;d.setAttribute('fill',on?'var(--hi)':'var(--surface-2)');d.setAttribute('stroke',on?'var(--hi)':'var(--ink)');});}
+paint();circ.addEventListener('click',function(){cur=(cur+1)%n;paint();});
+var ab=document.getElementById('tx-ab'),aWins=true;
+ab.addEventListener('click',function(){aWins=!aWins;
+ab.querySelector('.pa').setAttribute('stroke',aWins?'var(--hi)':'var(--soft)');ab.querySelector('.pa').setAttribute('stroke-width',aWins?2:1);
+ab.querySelector('.pb').setAttribute('stroke',aWins?'var(--soft)':'var(--hi)');ab.querySelector('.pb').setAttribute('stroke-width',aWins?1:2);
+ab.querySelector('.la').setAttribute('fill',aWins?'var(--hi)':'var(--text-secondary)');ab.querySelector('.lb').setAttribute('fill',aWins?'var(--text-secondary)':'var(--hi)');
+ab.querySelector('.win').setAttribute('transform',aWins?'':'translate(90 0)');});
+var tk=document.getElementById('tx-turk'),shown=false;
+tk.addEventListener('click',function(){shown=!shown;tk.querySelector('.player').setAttribute('opacity',shown?1:0);tk.querySelector('.works').setAttribute('opacity',shown?.25:1);});
+})();
+</script>

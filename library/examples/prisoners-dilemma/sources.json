@@ -1,0 +1,45 @@
+{
+ "note": "Sources for the prisoner's dilemma. Quotes copied word for word from the live Wikipedia pages (plain-text extract), 3 Dec 2026.",
+ "sources": [
+  {
+   "id": "tft-wiki",
+   "claim": "Axelrod ran his tournament in 1980, and Tit for Tat was sent in by Anatol Rapoport.",
+   "url": "https://en.wikipedia.org/wiki/Tit_for_tat",
+   "title": "Tit for tat",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "The strategy was first introduced by Anatol Rapoport in Robert Axelrod's two tournaments, held around 1980.",
+   "kind": "web"
+  },
+  {
+   "id": "evol-again",
+   "claim": "After the first tournament a second was held, and Tit for Tat (TFT) won again.",
+   "url": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation",
+   "title": "The Evolution of Cooperation",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "TFT won again.",
+   "kind": "web"
+  },
+  {
+   "id": "evol-nice",
+   "claim": "The first of the four traits: never the first to defect.",
+   "url": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation",
+   "title": "The Evolution of Cooperation",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "the best-performing strategies were nice: that is, they were never the first to defect.",
+   "kind": "web"
+  },
+  {
+   "id": "evol-shadow",
+   "claim": "'The shadow of the future' is Axelrod's phrase for the chance of meeting again.",
+   "url": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation",
+   "title": "The Evolution of Cooperation",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "the discount parameter or, figuratively, the shadow of the future",
+   "kind": "web"
+  }
+ ]
+}

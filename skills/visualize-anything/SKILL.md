@@ -1,0 +1,86 @@
+---
+name: visualize-anything
+description: Turn any text (a document, notes, a recipe, an explainer, a transcript, a how-to) into a Visualize Anything piece, a self-contained web page where code-drawn pictures and the words are woven together and the pictures move as the reader goes. Use when someone says "visualize this", "make this visual", "turn this into a piece", "Visualize Anything this", or hands over a text and asks for an illustrated, animated page instead of a summary. Also use when someone asks what Visualize Anything can do, how it works, or for its help, options or menu.
+---
+
+# Visualize Anything: any text in, a piece out
+
+The piece is one self-contained web page: a written text, section by section, each section beside a picture drawn in code that shows the idea underneath the words and changes as the reader goes. Follow the method and its rules exactly; they come from pieces that were graded and revised many times.
+
+## Where things are
+- **The tool:** `node "${CLAUDE_PLUGIN_ROOT}/bin/va.mjs"` (below, `va`). Always call it this way, with the quotes: it works on macOS, Windows and Linux.
+- **The workspace**, where pieces are made: `~/Visualize Anything/` unless the person chose another folder (then add `--home "<folder>"` to every `va` call). `va where` prints it. Inside: `pieces/<id>/` (the person's pieces), `examples/<id>/` (the examples), `kit/` (drawing kits), `shells/` (page styles), `build/` (built pages).
+- **The method:** `${CLAUDE_SKILL_DIR}/RECIPE.md` (how to build a piece), `${CLAUDE_SKILL_DIR}/STYLES.md` (the page styles), `${CLAUDE_SKILL_DIR}/RULES.md` (the board: sliders, tone, the bar). Read RECIPE.md and RULES.md before the first piece of a session.
+
+**Before the first build in a session, run `va doctor`.** It checks Node.js 20+, the workspace, the browser-control package and a Chrome-type browser (Chrome, Chromium, Edge or Brave), and prints the fix for anything missing. If the workspace or browser control is missing, offer `va setup` (it makes the workspace, copies the kit, page styles and examples, and installs browser control; the person's own pieces are never touched). If no browser is found, offer `va setup --browser`, which downloads Chrome for Testing (about 150 MB): ask first. Say what's missing in plain words.
+
+A full piece takes a long session (often an hour of careful work). Say so once, before the first build.
+
+## 0. The menu: how it works, what's possible
+The skill's screens are in `${CLAUDE_SKILL_DIR}/menu/`. Draw them with the inline visual tool where you have one (a `show_widget` tool: load its guide once with `read_me`, module `mockup`); paste the file's contents as the widget unchanged. Their buttons send you messages that start with "Visualize Anything:"; answer each as below.
+- **At the start of a run**, draw `menu/start.html` first: a strip with "Visualize a document", "How it works" and "Examples online". If the person already handed over a text, draw the strip and go straight on to step 1 in the same reply.
+- **"How it works", "what's possible", `help`, `options`, `menu`**, or "back to the menu": draw `menu/home.html` (the four steps, the seven page styles, the picture types, the settings board).
+- **"Show me all the picture types"**: draw `menu/pictures.html`.
+- **"Open an example of the <style> style"**: `va build <id>` if `build/pieces/<id>/` isn't there yet, then `va open <id>`: scrolling story `water-cycle`, storybook `prisoners-dilemma-storybook`, pamphlet `negroni-pamphlet`, slide deck `short-meeting-deck`, checklist `backup-321`, infographic poster `compound-interest-poster`, mixed `constitution`. Say in one line what to look for.
+- **"I want to visualize a document"**: ask for it (paste, a file, a path or a link).
+- **Without an inline visual tool** (a plain terminal), print the menu as text: the four steps, the styles with one line each, the picture-type groups, the board, and the examples site, then the same choices as numbered options.
+
+## 1. Step zero: a document that stands on its own
+**First, always ask whether the text is final**, even when the person just says "visualize this": "Is this text final, or would you like to revise it first? I can also tighten it, fix unclear terms, or turn notes into a clean document." Final means build from it word for word; revise means work on the document with them until they say it's right. Point out any acronym, code or term a newcomer wouldn't know, and ask what it means rather than guess.
+
+Make the piece's folder with `va new <id>` (`<id>` is a short name in lower case with dashes). If the text already reads well on its own (a document, an article, a recipe), it is the document: save it as `pieces/<id>/document.md` unchanged apart from headings (give it a `#` title, and turn run-in headings such as "The board. The simplest board…" into `##` headings, keeping every word). If it's an idea, a ramble, notes or a transcript, first write the document: a clear text a person could hand to a colleague, in sections with headings, keeping every fact and qualifier and adding none. Show it to the person and ask if it's right before building, unless they've said to go ahead without asking.
+
+**Private material** (anything marked confidential or personal, or that the person says is private) stays on this computer: never commit it to a git repository, and publish it only to a private link, and only if the person asks.
+
+## 2. The board card: show your picks, with reasons
+Before you build, show a short card with:
+- **Style:** the scrolling story is the default. Pick another when it fits the text better: **storybook** (pages turned, a story or a fable), **pamphlet** (a printable sheet in columns, lots of words: recipes, guides), **slide deck** (one screen at a time: a talk, a meeting, a pitch), **checklist** (steps the reader ticks off: a setup, a how-to). Now and then: **infographic poster** (numbers-heavy) and **mixed** (long pieces in several parts). See STYLES.md.
+- **Look:** the drawing world you'll use, and *why it fits this text* (the prisoner's dilemma became a noir police procedural; compound interest became a 1930s Art Deco bank poster; the water cycle became a torn-paper collage picture book). Pick a look none of the examples used. Their looks: torn-paper collage (water cycle), 1970s game-show set (Monty Hall), the medium moving with history (AI history), quill on parchment with wax seals (constitution), library card catalogue (backup), noir procedural turning into a game board (prisoner's dilemma), Milan aperitivo poster (Negroni), German industrial design (meeting), Art Deco bank poster (compound interest). Also avoid any look the person's own earlier pieces used (their `brief.md` files in `pieces/*/`).
+- **Pictures:** for each section, the structure you'll draw (a scale, a 2×2, a timeline, a cycle, a tree, a ratio, a taxonomy, a before-and-after, a map) and in one phrase what it shows.
+- **Art / Creativity / Motion:** 1 to 10 each (default 7 / 7 / 7). Art: how much the pictures carry. Creativity: how inventive the central idea is. Motion: how much moves.
+- **Tone:** 1 (playful) to 10 (business professional). Propose it from the text and say why: a work document 7-8, a children's story or a recipe 3-4, a general explainer 5. From 7 up, follow the "Tone" rules in RULES.md.
+- **Memes:** off by default; a switch, not a slider. When on, use a few meme *formats* redrawn in the piece's own look (never the original photo or a real person's face).
+
+**Show the card the same way every time.**
+- **If you have an inline visual tool:** draw `${CLAUDE_SKILL_DIR}/board-card.html` as the widget, filling every `{{…}}` slot: `READ_LINE` (e.g. "I read your document · 6 sections, 1,400 words"), `STYLE`, three candidate looks (`LOOK_n_NAME`, a one-sentence `LOOK_n_WHY`, and `LOOK_n_SVG`, a small thumbnail drawn in that look: `<svg viewBox="0 0 100 56" width="100%" height="56" role="img" aria-label="…">`, flat shapes in the look's colours, no text), with your pick as look 1; `SECTION_ROWS` (one `<tr><td style="color:var(--text-secondary);padding:3px 8px 3px 0;vertical-align:top">Heading</td><td style="padding:3px 0">the picture, one phrase</td></tr>` per section); `ART`, `CREATIVITY`, `MOTION`, `TONE`; `PRIVACY_LINE` ("Stays on this computer" or "Private: kept out of git"). Escape `&`, `<`, `>` and `"` in filled text. Change nothing else in the template. The person moves the sliders, picks a look, flips Memes, then presses **Build it**, which sends you "Build it with these settings: …": take those as the board and build. "Change something" sends their current settings with their note.
+- **Otherwise** (a plain terminal), print the same card as text in a code block, sliders as bars:
+  ```
+  Here's what I'd make · Scrolling story
+  Look: a railway signal box. Your text is about timing and handoffs…
+  Also possible: blueprint · cut paper
+  Opening      a signal box at dusk; the levers move with the scroll
+  Goals        …
+  Art          ▰▰▰▰▰▰▰▱▱▱ 7
+  Creativity   ▰▰▰▰▰▰▰▱▱▱ 7
+  Motion       ▰▰▰▰▰▰▰▱▱▱ 7
+  Tone         ▰▰▰▰▰▱▱▱▱▱ 5
+  Memes        off
+  ```
+  and ask: say "go", or change any line.
+
+If you've been told not to stop and ask, write the card to `pieces/<id>/board.md` instead and carry on.
+
+## 3. Write the brief
+Write `pieces/<id>/brief.md` from the template at the end of RECIPE.md: the look (palette of 4-6 colours, 1-2 Google Fonts, the drawing language, page colours per section, no beige by habit), and the picture for each section. Good examples: `examples/negroni/brief.md`, `examples/monty-hall/brief.md`.
+
+## 4. Build it by the recipe
+Follow RECIPE.md from "Read first" to the end (and, for a style other than the scrolling story, STYLES.md too): write `piece.js` and `scenes.js` in `pieces/<id>/`, then
+```
+va build <id>
+va check <id>        # must pass
+va tour <id>          # screenshots at 1440 × 900, into build/tours/<id>-1440
+va tour <id> 390 844  # and on a phone
+```
+Look at the screenshots, one at a time. Do three passes of: write down the three weakest things in `notes.md`, fix them, rebuild, re-check, re-tour. Hold the bar in RECIPE.md: every picture fits what its card says at that moment, is finished when its card is centred, and never contradicts or adds to the document. Don't edit `kit/` or `shells/` (`va setup` replaces them); if you need something they lack, draw it in your own `scenes.js`.
+
+## 5. Hand it over
+- The page is `build/pieces/<id>/index.html` in the workspace (`va open <id>` opens it), and `artifact.html` beside it is the same page made for publishing.
+- If the session can publish artifacts and the person wants a link, publish `artifact.html` privately and give the link. Otherwise give the file path.
+- Say in two or three lines what the look is and why, and what you're least sure of.
+
+## Rules that never bend
+- Words stay real text; the document is the source of truth; no invented facts, numbers, quotes or names.
+- Sources: where the text states an outside fact, the phrase is the link (`fx()` from `kit/sources.js`, sources in `pieces/<id>/sources.json`). Every quote is copied word for word from the live page and checked with `va sources <id>`.
+- No likenesses of real people, no logos or brand artwork.
+- No paid picture generation without quoting the price first and getting a yes.
+- Physical how-tos (recipes, cocktails): code-drawn pictures carry the method, but say that real-looking pictures of the key steps and the finished result are still needed, and list them.

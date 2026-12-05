@@ -1,0 +1,35 @@
+{
+ "note": "Sources for the Negroni text. Quotes copied from the live pages on 3 Dec 2026. The Sbagliato and Americano swaps are not marked (only three sources allowed).",
+ "sources": [
+  {
+   "id": "iba-negroni",
+   "claim": "The official IBA recipe: 30 ml each of gin, Campari and sweet red vermouth, poured over ice in an old fashioned glass and garnished with half an orange slice",
+   "url": "https://iba-world.com/iba-cocktail/negroni/",
+   "title": "Negroni",
+   "publisher": "International Bartenders Association",
+   "year": 2026,
+   "quote": "Garnish with half orange slice.",
+   "kind": "web"
+  },
+  {
+   "id": "wiki-negroni",
+   "claim": "A Negroni is made of equal parts gin, red vermouth and Campari, generally served with ice",
+   "url": "https://en.wikipedia.org/wiki/Negroni",
+   "title": "Negroni",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "made of equal parts gin, vermouth rosso (red, semi-sweet), and Campari, generally served with ice",
+   "kind": "web"
+  },
+  {
+   "id": "wiki-negroni-boulevardier",
+   "claim": "Swap the gin for bourbon or rye whiskey and you get a Boulevardier",
+   "url": "https://en.wikipedia.org/wiki/Negroni",
+   "title": "Negroni (similar cocktails)",
+   "publisher": "Wikipedia",
+   "year": null,
+   "quote": "bourbon whiskey instead of gin, 3:2:2 instead of equal parts (1:1:1)",
+   "kind": "web"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+<h2 class="sr-only">The Visualize Anything board card: the proposed style and look, the picture for each section, three sliders, a memes switch, and a build button.</h2>
+<div style="background:var(--bg-neutral);border-radius:12px;padding:1rem">
+<div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div><p style="margin:0;font-size:13px;color:var(--text-secondary)">{{READ_LINE}}</p><p style="margin:2px 0 0;font-size:18px;font-weight:500">Here's what I'd make</p></div>
+<span id="st" style="background:var(--bg-accent);color:var(--text-accent);font-size:12px;padding:4px 12px;border-radius:var(--radius)">{{STYLE}}</span></div>
+<p id="why" style="margin:12px 0 4px;font-size:14px"><span style="color:var(--text-secondary)">Look:</span> <span id="lk">{{LOOK_1_NAME}}</span>. <span id="wy">{{LOOK_1_WHY}}</span></p>
+<div id="looks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0">
+<button type="button" class="lc" data-name="{{LOOK_1_NAME}}" data-why="{{LOOK_1_WHY}}" aria-pressed="true" style="height:auto;padding:8px;text-align:center;border-radius:var(--radius)">{{LOOK_1_SVG}}<span style="display:block;margin-top:4px;font-size:12px">{{LOOK_1_NAME}}</span></button>
+<button type="button" class="lc" data-name="{{LOOK_2_NAME}}" data-why="{{LOOK_2_WHY}}" aria-pressed="false" style="height:auto;padding:8px;text-align:center;border-radius:var(--radius)">{{LOOK_2_SVG}}<span style="display:block;margin-top:4px;font-size:12px">{{LOOK_2_NAME}}</span></button>
+<button type="button" class="lc" data-name="{{LOOK_3_NAME}}" data-why="{{LOOK_3_WHY}}" aria-pressed="false" style="height:auto;padding:8px;text-align:center;border-radius:var(--radius)">{{LOOK_3_SVG}}<span style="display:block;margin-top:4px;font-size:12px">{{LOOK_3_NAME}}</span></button>
+</div>
+<table style="width:100%;font-size:13px;border-collapse:collapse;margin:4px 0 12px">{{SECTION_ROWS}}</table>
+<div style="display:grid;grid-template-columns:90px 1fr 24px;gap:8px 10px;align-items:center;font-size:14px">
+<label for="a">Art</label><input id="a" type="range" min="1" max="10" step="1" value="{{ART}}"><span id="ao">{{ART}}</span>
+<label for="c">Creativity</label><input id="c" type="range" min="1" max="10" step="1" value="{{CREATIVITY}}"><span id="co">{{CREATIVITY}}</span>
+<label for="m">Motion</label><input id="m" type="range" min="1" max="10" step="1" value="{{MOTION}}"><span id="mo">{{MOTION}}</span>
+<label for="t">Tone</label><input id="t" type="range" min="1" max="10" step="1" value="{{TONE}}" aria-describedby="tends"><span id="to">{{TONE}}</span>
+<span></span><span id="tends" style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-top:-6px"><span>Playful</span><span>Professional</span></span><span></span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px;padding-top:12px;border-top:0.5px solid var(--border)">
+<span style="font-size:14px">Memes <span style="color:var(--text-secondary);font-size:13px">· a few, redrawn in the piece's own look</span></span>
+<button id="mt" type="button" aria-pressed="false" style="min-width:64px">Off</button></div>
+<p style="margin:8px 0 0;font-size:13px;color:var(--text-secondary)">{{PRIVACY_LINE}}</p>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button id="chg" type="button">Change something ↗</button><button id="go" type="button">Build it ↗</button></div>
+</div></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+['a','c','m','t'].forEach(function(k){var i=$(k),o=$(k+'o');i.addEventListener('input',function(){o.textContent=i.value})});
+var mt=$('mt');mt.addEventListener('click',function(){var on=mt.getAttribute('aria-pressed')!=='true';mt.setAttribute('aria-pressed',String(on));mt.textContent=on?'On':'Off'});
+var lcs=[].slice.call(document.querySelectorAll('.lc'));
+function pick(b){lcs.forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',String(on));x.style.border=on?'2px solid var(--border-accent)':'0.5px solid var(--border)'});$('lk').textContent=b.dataset.name;$('wy').textContent=b.dataset.why}
+lcs.forEach(function(b){b.addEventListener('click',function(){pick(b)})});pick(lcs[0]);
+function state(){var l=document.querySelector('.lc[aria-pressed=true]');return 'style '+$('st').textContent+', look: '+l.dataset.name+', Art '+$('a').value+', Creativity '+$('c').value+', Motion '+$('m').value+', Tone '+$('t').value+', memes '+(mt.getAttribute('aria-pressed')==='true'?'on':'off')}
+$('go').addEventListener('click',function(){sendPrompt('Build it with these settings: '+state()+'.')});
+$('chg').addEventListener('click',function(){sendPrompt('I want to change something on the board card (now: '+state()+'): ')});
+</script>

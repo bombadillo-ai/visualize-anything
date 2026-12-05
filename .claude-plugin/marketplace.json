@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bombadillo-ai",
+  "description": "Claude Code plugins from Bombadillo AI.",
+  "owner": { "name": "Michael Collins Allers" },
+  "plugins": [
+    {
+      "name": "visualize-anything",
+      "description": "Turn any text into a self-contained web page of words and moving, code-drawn pictures.",
+      "author": { "name": "Michael Collins Allers" },
+      "category": "productivity",
+      "source": "./",
+      "homepage": "https://visualize-anything.bombadillo-ai.com"
+    }
+  ]
+}
