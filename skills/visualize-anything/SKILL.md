@@ -33,8 +33,13 @@ Four helpers come with the plugin. Each is called with the Agent tool, `subagent
 ## 0. The menu: how it works, what's possible
 The skill's screens are in `${CLAUDE_SKILL_DIR}/menu/`. Draw them with the inline visual tool where you have one (a `show_widget` tool: load its guide once with `read_me`, module `mockup`); paste the file's contents as the widget unchanged. Their buttons send you messages that start with "Visualize Anything:"; answer each as below.
 - **At the start of a run**, draw `menu/start.html` first: a strip with "Visualize a document", "How it works" and "Examples online". If the person already handed over a text, draw the strip and go straight on to step 1 in the same reply.
-- **"How it works", "what's possible", `help`, `options`, `menu`**, or "back to the menu": draw `menu/home.html` (the four steps, the seven page styles, the picture types, the settings board).
-- **"Show me all the picture types"**: draw `menu/pictures.html`.
+- **"How it works", "what's possible", `help`, `options`, `menu`**, or "back to the menu": draw the menu (`home.html`: the four steps, the seven page styles, the picture types, the settings board) with the loader below.
+- **"Show me all the picture types"**: draw `pictures.html` with the loader below.
+- **The loader.** The two big screens aren't pasted: the widget fetches them from this plugin's own release on GitHub (jsDelivr), which saves tens of thousands of characters each time. Draw this as the widget, exactly, with `FILE` replaced by `home.html` or `pictures.html`:
+  ```html
+  <h2 class="sr-only">The Visualize Anything menu</h2><div id="va-menu" style="font-size:14px;color:var(--text-secondary);padding:1rem 0">Loading the menu…</div><script>(async()=>{const el=document.getElementById('va-menu');try{const r=await fetch('https://cdn.jsdelivr.net/gh/bombadillo-ai/visualize-anything@v0.2.2/skills/visualize-anything/menu/FILE');if(!r.ok)throw 0;el.style.cssText='';el.innerHTML=await r.text();el.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)})}catch(e){el.innerHTML='The menu could not load here. <button onclick="sendPrompt(\'Visualize Anything: show FILE without loading\')">Show it anyway ↗</button>'}})();</script>
+  ```
+  If that button comes back ("show … without loading"), paste `${CLAUDE_SKILL_DIR}/menu/<file>` as the widget unchanged instead.
 - **"Open an example of the <style> style"**: `va build <id>` if `build/pieces/<id>/` isn't there yet, then `va open <id>`: scrolling story `water-cycle`, storybook `prisoners-dilemma-storybook`, pamphlet `negroni-pamphlet`, slide deck `short-meeting-deck`, checklist `backup-321`, infographic poster `compound-interest-poster`, mixed `constitution`. Say in one line what to look for.
 - **"I want to visualize a document"**: ask for it (paste, a file, a path or a link).
 - **Without an inline visual tool** (a plain terminal), print the menu as text: the four steps, the styles with one line each, the picture-type groups, the board, and the examples site, then the same choices as numbered options.
