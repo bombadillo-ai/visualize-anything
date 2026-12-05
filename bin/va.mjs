@@ -11,6 +11,8 @@
 //   node bin/va.mjs sources <id>      check every quote in the piece's sources.json against the live page
 //   node bin/va.mjs tour <id> [w h]   screenshots of every step, into build/tours/<id>-<w>
 //   node bin/va.mjs open <id>         open the built page in the default browser
+//   node bin/va.mjs routing [--json]  which model each helper runs on (planner, builder, reviewer, scout)
+//   node bin/va.mjs config routing <owner|no-fable|session> [role=model …]   change it (role=default clears one)
 // Any command takes --home <folder> to use another workspace (default ~/Visualize Anything; or set VA_HOME).
 // Exit code 0 when everything needed is in place (doctor) or the step passed.
 import { execFileSync, spawnSync } from 'child_process';
@@ -51,6 +53,7 @@ async function doctor() {
   try { const dir = join(ws, 'build'); mkdirSync(dir, { recursive: true }); accessSync(dir, constants.W_OK); ok('Somewhere to build', dir); } catch { bad('Somewhere to build', `make ${join(ws, 'build')} writable`); }
   has('ffmpeg') ? opt('ffmpeg', 'found (only for video pieces and voice)') : opt('ffmpeg', 'not found; only needed for video pieces');
   has('cwebp') ? opt('cwebp', 'found (only for video pieces)') : opt('cwebp', 'not found; only needed for video pieces');
+  { const { mode, roles } = resolveRouting(cfg); opt('Model routing', `${mode}: plans on ${roles.planner}, builds on ${roles.builder}, reviews on ${roles.reviewer}, looks up on ${roles.scout}`.replace(/inherit/g, 'the session model')); }
   process.env.FISH_AUDIO_API_KEY ? opt('Voice (Fish.audio key)', 'set') : opt('Voice (Fish.audio key)', 'not set; voiceover stays off unless you add FISH_AUDIO_API_KEY');
   const w = Math.max(...rows.map((r) => r[1].length));
   for (const [s, n, d] of rows) console.log(`${s === 'ok' ? '✓' : s === 'missing' ? '✗' : '·'} ${n.padEnd(w)}  ${d}`);
@@ -114,12 +117,53 @@ function newPiece(id) {
   return 0;
 }
 
+// ---------- model routing ----------
+// owner: the author's own setup (Fable plans and reviews, Sonnet builds, Haiku looks things up). no-fable: the same with
+// Opus in place of Fable, for accounts where Fable is blocked or too costly. session: every helper runs on the session's model.
+const ROLES = {
+  planner: { owner: 'fable', 'no-fable': 'opus', what: 'plans each piece (the brief)' },
+  builder: { owner: 'sonnet', 'no-fable': 'sonnet', what: 'builds the piece by the recipe' },
+  reviewer: { owner: 'fable', 'no-fable': 'opus', what: 'reviews the built piece' },
+  scout: { owner: 'haiku', 'no-fable': 'haiku', what: 'looks up sources and earlier looks' },
+};
+const MODES = ['owner', 'no-fable', 'session'];
+const MODEL_OK = (m) => ['fable', 'opus', 'sonnet', 'haiku', 'inherit'].includes(m) || /^claude-[a-z0-9.-]+$/.test(m);
+function resolveRouting(cfg = env.wsConfig(ws)) {
+  const r = cfg.routing || {}, mode = MODES.includes(r.mode) ? r.mode : 'owner';
+  return { mode, roles: Object.fromEntries(Object.entries(ROLES).map(([k, v]) => [k, r[k] || (mode === 'session' ? 'inherit' : v[mode])])) };
+}
+function routing() {
+  const { mode, roles } = resolveRouting();
+  if (args.includes('--json')) { console.log(JSON.stringify({ mode, roles })); return 0; }
+  console.log(`routing: ${mode}${mode === 'owner' ? ' (the default)' : ''}`);
+  for (const [k, m] of Object.entries(roles)) console.log(`  ${k.padEnd(9)} ${(m === 'inherit' ? 'the session\'s model' : m).padEnd(20)} ${ROLES[k].what}`);
+  console.log('\nchange it: va config routing owner | no-fable | session   (and e.g. reviewer=opus, or reviewer=default)');
+  return 0;
+}
+function config() {
+  if (args[0] !== 'routing') { console.error('usage: va config routing <owner|no-fable|session> [role=model …]'); return 2; }
+  if (!existsSync(join(ws, '.va'))) { console.error(`the workspace isn't set up: run  va setup  first (${ws})`); return 1; }
+  const cfg = env.wsConfig(ws), r = { ...(cfg.routing || {}) };
+  for (const a of args.slice(1)) {
+    if (MODES.includes(a)) { r.mode = a; continue; }
+    const [role, model] = a.split('=');
+    if (!ROLES[role] || !model) { console.error(`not understood: ${a}  (modes: ${MODES.join(', ')}; roles: ${Object.keys(ROLES).join(', ')}; e.g. reviewer=opus)`); return 2; }
+    if (model === 'default') { delete r[role]; continue; }
+    if (!MODEL_OK(model)) { console.error(`not a model: ${model}  (fable, opus, sonnet, haiku, inherit, or a full claude-… id)`); return 2; }
+    r[role] = model;
+  }
+  writeFileSync(join(ws, '.va', 'config.json'), JSON.stringify({ ...cfg, routing: r }, null, 1) + '\n');
+  return routing();
+}
+
 const built = (id) => join(ws, 'build', 'pieces', id, 'index.html');
 const code = await (async () => {
   switch (cmd) {
     case 'doctor': return doctor();
     case 'setup': return setup();
     case 'where': console.log(ws); return 0;
+    case 'routing': return routing();
+    case 'config': return config();
     case 'new': return newPiece(args[0]);
     case 'build': return run('build-piece.mjs', args);
     case 'check': return run('check-piece.mjs', args);
@@ -128,7 +172,7 @@ const code = await (async () => {
       return run('tour.mjs', [built(id), join(ws, 'build', 'tours', `${id}-${w}`), w, h]); }
     case 'open': { const f = built(args[0]); if (!existsSync(f)) { console.error(`not built yet: va build ${args[0]}`); return 1; }
       spawnSync(process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open', [f], { stdio: 'inherit' }); return 0; }
-    default: console.log('usage: va doctor | setup [--browser] | where | new <id> | build <id> | check <id> | sources <id> | tour <id> [w h] | open <id>   [--home <folder>]'); return cmd ? 1 : 0;
+    default: console.log('usage: va doctor | setup [--browser] | where | new <id> | build <id> | check <id> | sources <id> | tour <id> [w h] | open <id> | routing [--json] | config routing <mode> [role=model]   [--home <folder>]'); return cmd ? 1 : 0;
   }
 })();
 process.exit(code);

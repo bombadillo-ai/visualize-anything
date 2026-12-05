@@ -55,9 +55,29 @@ va check <id>        the automatic checks
 va sources <id>      check every quoted source against the live page
 va tour <id> [w h]   screenshots of every step
 va open <id>         open the built page
+va routing           which model each helper runs on
+va config routing <owner|no-fable|session> [role=model]
 ```
 
 On Windows, use `node bin/va.mjs` in place of `va`.
+
+## Models
+
+Claude, the lead in your session, talks to you and makes the judgement calls. Four helpers come with the plugin:
+
+| Helper | Does | Model |
+|---|---|---|
+| planner | writes the brief: the look, and the picture for each section | Fable |
+| builder | builds the piece and runs the checks | Sonnet |
+| reviewer | reviews the built piece before you see it | Fable |
+| scout | finds sources and copies quotes word for word | Haiku |
+
+Fable costs about twice as much as Opus and isn't available on every account. Change the setup with:
+- `va config routing no-fable`: Opus plans and reviews instead.
+- `va config routing session`: every helper uses your session's model.
+- One role at a time, e.g. `va config routing reviewer=opus`.
+
+If a helper runs on a different model than the one asked for, Claude tells you rather than carrying on quietly. The lead works best on Opus at high effort; switch with `/model`.
 
 ## Cost and time
 

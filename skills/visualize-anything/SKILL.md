@@ -16,6 +16,20 @@ The piece is one self-contained web page: a written text, section by section, ea
 
 A full piece takes a long session (often an hour of careful work). Say so once, before the first build.
 
+## Models and helpers
+Four helpers come with the plugin. Each is called with the Agent tool, `subagent_type` as below, and **always with the `model` that `va routing --json` gives for its role** (leave `model` out when it says `inherit`). Run `va routing --json` once per session, before the first helper.
+| Helper | `subagent_type` | Does | Default model |
+|---|---|---|---|
+| planner | `visualize-anything:va-planner` | writes the brief from the document and the board | Fable |
+| builder | `visualize-anything:va-builder` | builds the piece by the recipe until the checks pass | Sonnet |
+| reviewer | `visualize-anything:va-reviewer` | reviews the built piece, returns ranked fixes | Fable |
+| scout | `visualize-anything:va-scout` | finds sources and copies quotes word for word | Haiku |
+
+- **Say the routing once, at the start of a run**, in one line: the model you (the lead) are on, and the helpers' models, e.g. "I'm on Opus; plans and reviews on Fable, building on Sonnet, look-ups on Haiku." The lead does best on Opus at high effort; if you're on a smaller model, say so in that line and that `/model` changes it. Fable costs about twice Opus: say that in the same line when the routing uses it.
+- Helpers don't see this skill's paths. **Give each one, in its prompt:** the workspace folder (`va where`), the piece id, the full `va` command (`node "${CLAUDE_PLUGIN_ROOT}/bin/va.mjs"`, plus `--home "<folder>"` if one is in use), and the full paths of `${CLAUDE_SKILL_DIR}/RECIPE.md`, `STYLES.md` and `RULES.md`.
+- **No silent fallback.** Every helper's reply starts with `Model: …`. If it differs from the model you asked for (an account may block Fable and quietly run another model), tell the person which model actually planned or reviewed, and offer `va config routing no-fable` (Opus plans and reviews) or `va config routing session` (every helper on the session's model). Don't change the routing without their yes.
+- If the Agent tool isn't available, do the helpers' work yourself and say so.
+
 ## 0. The menu: how it works, what's possible
 The skill's screens are in `${CLAUDE_SKILL_DIR}/menu/`. Draw them with the inline visual tool where you have one (a `show_widget` tool: load its guide once with `read_me`, module `mockup`); paste the file's contents as the widget unchanged. Their buttons send you messages that start with "Visualize Anything:"; answer each as below.
 - **At the start of a run**, draw `menu/start.html` first: a strip with "Visualize a document", "How it works" and "Examples online". If the person already handed over a text, draw the strip and go straight on to step 1 in the same reply.
@@ -60,11 +74,15 @@ Before you build, show a short card with:
 
 If you've been told not to stop and ask, write the card to `pieces/<id>/board.md` instead and carry on.
 
-## 3. Write the brief
-Write `pieces/<id>/brief.md` from the template at the end of RECIPE.md: the look (palette of 4-6 colours, 1-2 Google Fonts, the drawing language, page colours per section, no beige by habit), and the picture for each section. Good examples: `examples/negroni/brief.md`, `examples/monty-hall/brief.md`.
+## 3. The brief: the planner writes it
+Call the **planner** with the board as the person settled it. Save what it returns as `pieces/<id>/brief.md` (it follows the template at the end of RECIPE.md: the look, palette, fonts, the one device, the picture for each section, page colours). Read it: if it changes the board or adds anything the document doesn't say, fix that before building. If the planner says the document needs answers first, ask the person.
 
-## 4. Build it by the recipe
-Follow RECIPE.md from "Read first" to the end (and, for a style other than the scrolling story, STYLES.md too): write `piece.js` and `scenes.js` in `pieces/<id>/`, then
+**Sources:** where the document states outside facts, call the **scout** with the list of facts. Write what it finds to `pieces/<id>/sources.json` (`{ "sources": [ … ] }`) and run `va sources <id>`: every quote must pass. A fact with no source found stays unmarked; tell the person.
+
+## 4. Build it by the recipe: the builder, then the reviewer
+Call the **builder**. It follows RECIPE.md from "Read first" to the end (and STYLES.md for other styles), writes `piece.js` and `scenes.js` in `pieces/<id>/`, and loops build, check, tour until the checks pass. When it reports, run `va check <id>` yourself and look at a few tour screenshots. Then call the **reviewer**, and fix what it ranks highest (yourself, or by sending the builder the fixes). Re-check after every round; stop when the reviewer says it's ready or after two review rounds, and tell the person what's left.
+
+If you build it yourself (no Agent tool), the steps are: write `piece.js` and `scenes.js` in `pieces/<id>/`, then
 ```
 va build <id>
 va check <id>        # must pass
