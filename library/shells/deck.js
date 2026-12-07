@@ -29,6 +29,7 @@
 //        ms: 2400,                        // OPTIONAL build time per beat in ms (default 2400)
 //     }, … ] }
 import { esc } from '../kit/hand.js';
+import { credit, houseLine } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -49,13 +50,13 @@ export default async function deck(piece) {
       : `<div class="hd">${s.num ? `<span class="num">${s.num}</span>` : ''}<h2>${esc(s.head)}</h2></div>`;
     secs += `<section class="dsec ${s.layout || 'pr'}${s.dark || th.dark ? ' dark' : ''}${s.hero ? ' herosec' : ''}" data-i="${i}" style="${vars.replace(/"/g, '&quot;')}" aria-label="${esc(s.stop || s.head || 'Slide')}">
 <div class="pic"><div class="scene" style="--p:1">${s.scene()}</div><button class="zoom" type="button" aria-label="Enlarge the picture">⤢ Enlarge</button></div>
-<div class="words">${head}<div class="beats">${s.beats.map((b, k) => `<div class="beat${k === 0 ? ' on' : ''}"><div class="card">${b}</div></div>`).join('')}</div>${i === piece.sections.length - 1 ? `<div class="chip2">${boardChip(piece.board, 'Slide deck', piece.lookName)}</div>` : ''}</div></section>`;
+<div class="words">${head}<div class="beats">${s.beats.map((b, k) => `<div class="beat${k === 0 ? ' on' : ''}"><div class="card">${b}</div></div>`).join('')}</div>${i === piece.sections.length - 1 ? `<div class="chip2">${boardChip(piece.board, 'Slide deck', piece.lookName)}${houseLine()}</div>` : ''}</div></section>`;
     tabs += `<button type="button" class="tab" data-i="${i}" aria-label="Go to: ${esc(s.stop || s.head)}"><i></i><span>${esc(s.stop || String(i + 1))}</span></button>`;
   });
   const total = cfg.reduce((a, c) => a + c.n, 0);
   const body = `<header class="dbar"><div class="prog" aria-hidden="true"><b></b></div><nav class="tabs" aria-label="Sections">${tabs}</nav></header>
 <main class="area">${secs}</main>
-<footer class="dctl"><div class="chip">${boardChip(piece.board, 'Slide deck', piece.lookName)}</div><div class="nav"><button type="button" class="nb back" aria-label="Back"><span aria-hidden="true">←</span> Back</button><span class="count" aria-live="polite">1 / ${total}</span><button type="button" class="nb next" aria-label="Next">Next <span aria-hidden="true">→</span></button></div><p class="src">${esc(piece.source)}</p></footer>`;
+<footer class="dctl"><div class="chip">${boardChip(piece.board, 'Slide deck', piece.lookName)}</div><div class="nav"><button type="button" class="nb back" aria-label="Back"><span aria-hidden="true">←</span> Back</button><span class="count" aria-live="polite">1 / ${total}</span><button type="button" class="nb next" aria-label="Next">Next <span aria-hidden="true">→</span></button></div>${credit(piece.source, 'src')}</footer>`;
 
   const css = `
 :root{--ink:#1E2433;--accent:${T.accent || '#D9473B'};--display:${T.display || "system-ui,sans-serif"};--bar:52px;--ctl:70px;--chrome:var(--ink)}
@@ -110,7 +111,7 @@ ${playCss}
 .js .dsec.band .words{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:30px;align-items:center;padding:0 0 6px}
 .js .dsec.band .hd{margin:0}.js .dsec.band .card{padding:16px 24px}
 .js .dctl{position:fixed;left:0;right:0;bottom:0;height:var(--ctl);z-index:20;display:flex;align-items:center;justify-content:center;padding:0 16px;color:var(--chrome)}
-.js .dctl .nav{display:flex;align-items:center;gap:16px}.js .dctl .chip{display:none;position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);font-size:12px}.js .dctl .src{display:none}
+.js .dctl .nav{display:flex;align-items:center;gap:16px}.js .dctl .chip{display:none;position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);font-size:12px}.js .dctl .src,.js .dctl .va-house{display:none}
 .count{font:600 15px ${T.display || 'system-ui'};min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
 .nb{min-width:130px;height:50px;border:0;border-radius:99px;font:700 17px ${T.display || 'system-ui'};cursor:pointer;background:var(--accent);color:#fff;letter-spacing:.01em;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transition:transform .15s,opacity .3s}
 .nb:active{transform:scale(.96)}.nb.back{background:transparent;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor;opacity:.8}.nb[disabled]{opacity:.25;cursor:default}
@@ -128,7 +129,7 @@ ${piece.extraCss || ''}
   .dsec,.dsec.pr,.dsec.band{grid-template-columns:1fr;gap:16px;padding-top:24px}.dsec.pr .pic{order:0}.dsec.band .words{grid-template-columns:1fr;gap:12px}
   .tab span{display:none}.tab{min-width:44px}.tab i{max-width:34px}
   .js .dsec,.js .dsec.pl,.js .dsec.pr,.js .dsec.band{grid-template-columns:1fr;grid-template-rows:auto auto;align-items:start;gap:4px;padding:10px 16px 6px;overflow-y:auto}
-  .js .dsec.pr .pic{order:0}.js .pic{height:auto}.js .pic .scene>svg{max-height:40vh}.js .dsec.band .pic .scene>svg{max-height:40vh}
+  .js .dsec.pr .pic{order:0}.js .pic{height:auto;margin-left:-16px;margin-right:-16px}.js .pic .scene>svg{max-height:46vh}.js .dsec.band .pic .scene>svg{max-height:46vh}.js .pic .zoom{margin-right:12px}
   .js .dsec.band .words{grid-template-columns:1fr;gap:6px;align-items:start}.js .words{justify-content:flex-start;max-height:none}
   .hd{margin:0 0 8px}.num{font-size:44px}h2{font-size:26px}h1{font-size:34px}.kicker{font-size:11px;margin-bottom:8px}.sub{font-size:18px;margin-bottom:10px}
   .card,.js .dsec.band .card{padding:14px 16px;font-size:19px}
@@ -138,8 +139,8 @@ ${piece.extraCss || ''}
   .js .dctl{justify-content:flex-start;padding-left:max(12px,env(safe-area-inset-left,0px))}.js .dctl .nav{gap:10px}.js .count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .msw{bottom:max(11px,env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));min-height:44px}
 }
-@media (min-width:1700px){.js .dctl .chip{display:block}.js .chip2{display:none}}
-.chip2{display:none}@media (max-width:1699px){.js .chip2{display:block;position:absolute;left:max(40px,3vw);bottom:6px;font-size:12px}.js .dsec:last-child{padding-bottom:40px}}
+@media (min-width:1700px){.js .dctl .chip{display:block}.js .chip2 .board-chip{display:none}}
+.chip2{display:none}.js .chip2{display:block;position:absolute;left:max(40px,3vw);bottom:6px;font-size:12px}.js .dsec:last-child{padding-bottom:58px}
 @media (max-height:780px) and (min-width:861px){.card{font-size:var(--card-size,clamp(16px,2.7vh,22px));padding:14px 18px}.mini td{padding:3px 5px}}
 @media (max-height:640px) and (min-width:861px){.card{font-size:17px;padding:12px 16px}.num{font-size:44px}h2{font-size:26px}}
 @media print{.dbar,.dctl .nav{display:none}}`;

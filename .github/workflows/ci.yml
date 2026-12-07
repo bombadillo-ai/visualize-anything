@@ -1,0 +1,38 @@
+# Builds and checks every example from a fresh workspace on macOS, Windows and Linux.
+name: examples
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  examples:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: Install the browser-control package
+        run: npm install --no-audit --no-fund
+      - name: Set up a workspace
+        shell: bash
+        env:
+          VA_BROWSER: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          node bin/va.mjs setup --home "$RUNNER_TEMP/va"
+          node bin/va.mjs doctor --home "$RUNNER_TEMP/va"
+      - name: Build and check every example
+        shell: bash
+        env:
+          VA_BROWSER: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          fail=0
+          for d in library/examples/*/; do
+            id=$(basename "$d")
+            node bin/va.mjs build "$id" --home "$RUNNER_TEMP/va" || fail=1
+            node bin/va.mjs check "$id" --home "$RUNNER_TEMP/va" || fail=1
+          done
+          exit $fail

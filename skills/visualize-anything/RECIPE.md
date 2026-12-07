@@ -38,7 +38,7 @@ const theme = { headFont, headInk, numInk, numFont, cardBg, cardInk, cardFont, c
 export default {
   id: '<id>', style: 'story', lookName: '<short look name>', board: { art: 7, creativity: 7, motion: 7 },
   bleed: 0.14,                         // how far page colours blend between sections (0.1 when light and dark sections meet)
-  title, source: 'Made with Visualize Anything from …',
+  title, source: 'Made with Visualize Anything from …',   // the page style turns this into the credit line: “Visualize Anything” links to the website
   fonts: ['Family+Name:wght@400;700'], typo: { display, accent, kicker, kickerSize, subInk }, extraCss: `…`,
   sections: [
     { type: 'hero', bg, kicker, title, sub, lede, scene: S.hero, p: 1, mouse: true },   // mouse: groups with class="mx" style="--d:20" drift with the pointer

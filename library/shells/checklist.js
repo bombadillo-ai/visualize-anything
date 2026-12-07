@@ -20,6 +20,7 @@
 // ticks in localStorage (try/catch; a line says when they can't be kept); VA.register makes each step a beat
 // (go(i) shows step i and plays its picture from its start state WITHOUT ticking it).
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -66,7 +67,7 @@ export default async function checklist(piece) {
   body += `<section class="fin grp" id="finale" style="--bg:${fin.bg};--prev:${prevBg}"><div class="wrap">
     <h2>${esc(fin.head)}</h2><div class="fintext">${fin.text}</div>
     <div class="pic scene finpic" style="--p:1">${fin.scene()}</div><p class="finhint" id="finhint">Tick every step above (${total}) and this plays.</p></div></section>`;
-  body += `<footer class="grp" style="--bg:${fin.bg};--prev:${fin.bg}"><div class="wrap">${boardChip(piece.board, 'Checklist', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>`;
+  body += `<footer class="grp" style="--bg:${fin.bg};--prev:${fin.bg}"><div class="wrap">${boardChip(piece.board, 'Checklist', piece.lookName)}${credit(piece.source)}</div></footer>`;
 
   const dots = Array.from({ length: total }, (_, j) => `<u style="left:${(((j + 1) / total) * 100).toFixed(3)}%"></u>`).join('');
   const bar = `<div class="bar" role="region" aria-label="Your progress"><div class="bar-in"><div class="bar-top"><span class="bt">${esc(piece.short || piece.title)}</span>

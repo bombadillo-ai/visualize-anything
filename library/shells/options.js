@@ -22,6 +22,7 @@
 // --p:1); picks are [data-mark] with aria-pressed (one at a time), [data-reset] clears, saved with kit/state.js; VA.register makes each
 // option and the comparison a beat (go(i) shows beat i and starts its build from the beat's start state).
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { stateCss, stateJs } from '../kit/state.js';
@@ -70,7 +71,7 @@ export default async function options(piece) {
   const cl = piece.closing;
   body += `<section class="clo band" id="closing" style="--bg:${cl.bg};--prev:${cmp.bg}"><div class="wrap narrow"><h2>${esc(cl.head)}</h2><div class="prose">${cl.html}</div>
     <div class="mine"><p class="mine-h">Your pick</p><p class="mine-t" id="minet">Nothing picked yet.</p><div class="macts"><button type="button" class="act copy" data-copy-pick>Copy my pick</button><button type="button" class="act" data-reset>Reset</button></div></div></div></section>`;
-  body += `<footer class="band" style="--bg:${cl.bg};--prev:${cl.bg}"><div class="wrap">${boardChip(piece.board, 'Options', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>`;
+  body += `<footer class="band" style="--bg:${cl.bg};--prev:${cl.bg}"><div class="wrap">${boardChip(piece.board, 'Options', piece.lookName)}${credit(piece.source)}</div></footer>`;
 
   const css = `
 :root{--ink:${th.ink};--acc:${th.accent};--acc2:${th.accent2};--muted:${th.muted};--card:${th.card};--font:${th.font};--head:${th.head};--dark:${th.dark}}

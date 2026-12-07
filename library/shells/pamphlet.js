@@ -25,6 +25,7 @@
 //   Pictures register as the page's beats, in reading order (VA.register).
 // Nothing here is specific to one text.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -85,6 +86,7 @@ table.mini.dashed td{border-top:1.5px dashed var(--ink)}
 .foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
 .foot .board-chip{background:rgba(0,0,0,.07)}
 @media print{.foot .board-chip{display:none!important}}
+@media (max-width:720px){.js .sheet .scene:has(>.sc-rp){padding-bottom:40px}.js .sc-rp{top:auto;bottom:4px;right:4px}}
 .sc-rp{position:absolute;right:6px;top:6px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.86);color:#222;font:600 15px/28px system-ui,sans-serif;text-align:center;cursor:pointer;padding:0;opacity:.75}.sc-rp:hover,.sc-rp:focus-visible{opacity:1}@media (max-width:700px){.sc-rp{width:46px;height:46px;font-size:19px;line-height:44px}}@media print{.sc-rp{display:none!important}}.foot p{margin:0;flex:1 1 320px}
 .sheet .src-list{flex:1 1 100%;font-size:11.5px;line-height:1.3;color:var(--ink)}.sheet .src-list ol{margin:2px 0 0;padding-left:18px}.sheet .src-list li{margin:0 0 1px}
 ${sceneCss}
@@ -146,7 +148,7 @@ export default async function pamphlet(piece) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="${fontsUrl}" rel="stylesheet">
 <style>${css(T)}</style></head><body>
 <div class="desk"><div class="bar"><button class="btn" type="button" data-replay>↺ Replay</button><button class="btn" type="button" data-print>Print this sheet</button><span class="hint">Letter or A4, one sheet. Hover a dotted phrase for its source.</span></div>
-<main class="sheet" id="sheet">${rows}<footer class="foot">${boardChip(piece.board, 'Pamphlet', piece.lookName)}<p>${esc(piece.source)}</p><!--SRC--></footer></main></div>
+<main class="sheet" id="sheet">${rows}<footer class="foot">${boardChip(piece.board, 'Pamphlet', piece.lookName)}${credit(piece.source)}<!--SRC--></footer></main></div>
 <script>${playJs}</script>
 <script>${shellJs}</script>
 </body></html>`;

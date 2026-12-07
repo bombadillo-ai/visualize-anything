@@ -22,6 +22,7 @@ export default {
       lede: 'Today’s AI didn’t start with ChatGPT. It didn’t even start with computers. Its story runs about two hundred years, and it has a twist: the most important chapter isn’t about words at all. It’s about games.' },
 
     { type: 'steps', stop: '1843', bg: '#EFE2C4', head: '1843: a machine that could only do what it was told', scene: S.ada,
+      focus: [[369,216,676,483], [93,357,446,313], [305,202,694,496]], // phone focus
       theme: { headFont: "'IM Fell English', Georgia, serif", numInk: '#9E3524', cardBg: '#FBF4E2', cardInk: '#3A2817', cardFont: "'IM Fell English', Georgia, serif", cardSize: '21px', cardBorder: '2px solid #3A2817', cardRadius: '2px', strongInk: '#3A2817' },
       steps: [
         '<p>The story starts in London in 1843, with <strong>Ada Lovelace</strong>, the daughter of the poet Lord Byron. Her friend <strong>Charles Babbage</strong> had designed the <strong>Analytical Engine</strong>: a giant calculator made of brass gears, fed with punched cards. It was never built.</p>',
@@ -30,6 +31,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '1950', bg: '#0E1F17', flip: true, head: '1950 to 1956: “Can machines think?”', scene: S.turing,
+      focus: [[257,202,694,496], null], // phone focus
       theme: dark('#0E1F17', '#08170F', '#9DF5BC', "'VT323', monospace", '25px', { numInk: '#7CFFA6', strongInk: '#E9FFF0', cardBorder: '2px solid #2B5A3E', cardRadius: '6px' }),
       steps: [
         '<p>About a hundred years later, in 1950, <strong>Alan Turing</strong>, the code breaker, wrote a paper that opens with one question: <em>can machines think?</em> Instead of arguing about it, he proposed a game. If you’re chatting with a machine and you can’t tell it from a person, does it matter? He called it <strong>the imitation game</strong>.</p>',
@@ -37,6 +39,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '1958', bg: '#F6EEDB', head: '1958 to 1969: the perceptron, and the winter', scene: S.perceptron,
+      focus: [[123,145,446,313], [650,145,446,313], [275,202,694,496]], // phone focus
       theme: { headFont: "'Bangers', Impact, sans-serif", numInk: '#E4372B', cardBg: '#FFF8E6', cardInk: '#141414', cardFont: "'Comic Neue', 'Comic Sans MS', sans-serif", cardSize: '20px', cardBorder: '4px solid #141414', cardRadius: '0', strongInk: '#E4372B' },
       steps: [
         '<p>In 1958, <strong>Frank Rosenblatt</strong> built the <strong>perceptron</strong>, a machine that learns. It looks at a marked card and makes a guess. When the guess is wrong, it nudges a few dials, called <strong>weights</strong>, so that next time it’s a bit less wrong. That is machine learning, in one sentence.</p>',
@@ -45,6 +48,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '1986', bg: '#123A6E', flip: true, head: '1986: blame, passed backwards', scene: S.backprop,
+      focus: [[394,202,694,496], [244,201,691,494]], // phone focus
       theme: dark('#123A6E', 'rgba(9,33,66,.92)', '#DCEBFF', "'IBM Plex Mono', monospace", '17px', { numInk: '#FF6B6B', cardBorder: '1.5px dashed #9CC2F0', cardRadius: '4px' }),
       steps: [
         '<p>The fix: one layer of dials isn’t enough. You need <strong>lots of layers</strong>, stacked up. But when the stack gets an answer wrong, which dial do you blame?</p>',
@@ -52,6 +56,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '2012', bg: '#0B1029', head: '2012: a contest that changed the sport', scene: S.imagenet,
+      focus: [[211,202,694,496], null], // phone focus
       theme: dark('#0B1029', '#151C44', '#E6E8FA', "'IBM Plex Sans', sans-serif", '19px', { headFont: "'Oswald', 'Arial Narrow', sans-serif", numInk: '#FFBE0B', cardBorder: '0', cardRadius: '4px' }),
       steps: [
         '<p>Deep learning still needed two things: lots of examples, and lots of computing. In 2012, both showed up. The examples came from a contest called <strong>ImageNet</strong>: over a million labelled photos in a thousand categories. Is it a cat? A canoe? A cheeseburger?</p>',
@@ -59,6 +64,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '2013', bg: '#05050A', flip: true, kicker: 'The twist: games', head: '2013: old Atari games, with no rules', scene: S.atari,
+      focus: [[698,212,420,294], [382,215,446,313], [273,265,626,446]], // phone focus
       theme: dark('#05050A', '#101018', '#E8E8F0', "'IBM Plex Mono', monospace", '17px', { headFont: "'Press Start 2P', monospace", numInk: '#39FF88', strongInk: '#39FF88', cardBorder: '3px solid #3BE8FF', cardRadius: '0' }),
       steps: [
         '<p>In 2013, a London lab called <strong>DeepMind</strong> taught a computer to play old Atari games such as Pong and Breakout. Nobody told it the rules. It didn’t know what a paddle or a ball was. It got only the pixels on the screen, the score, and one goal: <strong>make the score go up</strong>.</p>',
@@ -67,6 +73,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '2016', bg: '#EFE7D6', head: '2016: Move 37', scene: S.goGame,
+      focus: [[167,289,601,427], [669,260,446,313], [114,289,601,427]], // phone focus
       theme: { headFont: "'Shippori Mincho', Georgia, serif", numInk: '#B8322A', cardBg: '#FBF8F1', cardInk: '#2A2420', cardFont: "'Shippori Mincho', Georgia, serif", cardSize: '19px', cardBorder: '0', cardRadius: '0', strongInk: '#B8322A' },
       steps: [
         '<p>Same idea, much bigger game: <strong>Go</strong>, played with black and white stones, with more possible positions than there are atoms in the universe. You can’t look it all up.</p>',
@@ -75,6 +82,7 @@ export default {
       ] },
 
     { type: 'steps', stop: '2017', bg: '#EEF0FF', flip: true, head: '2017 to today: then, the words', scene: S.words,
+      focus: [null, [185,188,631,449]], // phone focus
       theme: { headFont: "'Space Grotesk', Arial, sans-serif", numInk: '#4B3FE0', cardBg: '#FFFFFF', cardInk: '#2A2C4A', cardFont: "'Space Grotesk', Arial, sans-serif", cardSize: '19px', cardRadius: '22px', strongInk: '#4B3FE0' },
       steps: [
         '<p>In 2017, a team at Google published a paper called <em>Attention Is All You Need</em>. It described the <strong>transformer</strong>: a design that’s very good at reading a whole passage at once and working out which words matter to which.</p>',

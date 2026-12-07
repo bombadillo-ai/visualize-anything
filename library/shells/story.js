@@ -9,6 +9,7 @@
 //
 // Section types (piece.sections): hero, steps, timeline, compare, finale. Scenes are functions returning an <svg> (library/kit/scene.js).
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { boardChip } from '../kit/page.js';
 import { addSources, loadSources } from '../kit/sources.js';
@@ -66,7 +67,7 @@ export default async function story(piece) {
         <div class="fin-text"><h2>${esc(s.head)}</h2>${s.pre ? `<pre class="fin-pre">${esc(s.pre)}</pre>` : ''}<p class="lit scene" data-mode="pass" data-pass="lit">${lit.map((w, i) => `<span style="--i:${n2(i / lit.length)}">${esc(w)}</span>`).join(' ')}</p>${s.after ? `<p class="fin-after">${s.after}</p>` : ''}</div></div></section>`;
     }
   }
-  body += `<footer class="sec" data-bg="${piece.sections.at(-1)?.bg || '#FBF6EC'}"><div class="wrap">${boardChip(piece.board, 'Scrolling story', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>`;
+  body += `<footer class="sec" data-bg="${piece.sections.at(-1)?.bg || '#FBF6EC'}"><div class="wrap">${boardChip(piece.board, 'Scrolling story', piece.lookName)}${credit(piece.source)}</div></footer>`;
 
   const nav = `<nav class="line" aria-label="Sections"><div class="wrap"><div class="track"><b class="fill"></b>${stops.map((s, i) => `<a class="stop" href="#c${i + 1}"><i></i><span>${esc(s.stop)}</span></a>`).join('')}</div></div></nav>`;
   const sw = `<button class="msw" type="button" aria-pressed="true" title="Turn the page's motion on or off">Motion <b>on</b></button>`;

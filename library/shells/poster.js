@@ -30,6 +30,7 @@
 // REUSE: a "mixed" style can import { renderPanel, posterCss, posterJs } and drop panels into its own page: renderPanel(panel, i, ctx)
 //   returns one <section class="panel scene">; posterCss(piece) and posterJs are the style's CSS and script (they expect window.VA from kit/play.js).
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -188,7 +189,7 @@ export default async function poster(piece) {
   const html = `<!doctype html><html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(piece.title)}</title><meta name="claude:viewport-fit-sides" content="cover">${fonts ? `<link rel="stylesheet" href="${fonts}">` : ''}<style>${posterCss(piece)}</style></head>
 <body><div class="sheet">${band}<div class="sheet-body"><div class="spine" aria-hidden="true"></div><main class="grid">${body}</main></div>
-<footer>${boardChip(piece.board, 'Infographic / poster', piece.lookName)}<p>${esc(piece.source)}</p></footer></div>
+<footer>${boardChip(piece.board, 'Infographic / poster', piece.lookName)}${credit(piece.source)}</footer></div>
 <button class="pa pa-fixed" type="button" hidden>&#9654; Play all</button>
 <script>document.documentElement.classList.remove('no-js')</script><script>${playJs}</script><script>${posterJs}</script>${piece.extraJs ? `<script>${piece.extraJs}</script>` : ''}</body></html>`;
   return addSources(html, loadSources(piece.text || piece.id));

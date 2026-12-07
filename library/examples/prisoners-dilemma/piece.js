@@ -24,14 +24,16 @@ export default {
       lede: 'Two people each make one choice. Each choice is sensible on its own. Together, they leave both people worse off than they had to be. That’s the prisoner’s dilemma, and once you can see it, you see it everywhere.' },
 
     { type: 'steps', stop: 'The story', num: 1, bg: '#19191C', head: 'The story', scene: S.rooms, theme: noir,
+      focus: [null, [255,193,551,390]], // phone focus
       steps: [
         '<p>Two partners in crime are arrested and held in separate rooms. They can’t talk to each other. The police have enough evidence to convict both on a small charge, but they need a confession for the big one.</p>',
         '<p>So they make each prisoner the same offer, in private:</p><ul><li><strong>If you both stay silent,</strong> you each get <strong>1 year</strong>.</li><li><strong>If you confess and your partner stays silent,</strong> you <strong>walk free</strong> and your partner gets <strong>10 years</strong>.</li><li><strong>If you both confess,</strong> you each get <strong>5 years</strong>.</li></ul><p>Each prisoner has to decide without knowing what the other will do.</p>',
       ] },
 
-    { type: 'steps', stop: 'Four outcomes', num: 2, bg: '#2A2622', flip: true, head: 'The four outcomes', scene: S.outcomes, theme: noir, steps: [tbl] },
+    { type: 'steps', stop: 'Four outcomes', num: 2, bg: '#2A2622', flip: true, head: 'The four outcomes', scene: S.outcomes, theme: noir, focus: [[391,195,547,392]], steps: [tbl] },
 
     { type: 'steps', stop: 'Why both confess', num: 3, bg: '#22201D', head: 'Why each prisoner confesses', scene: S.bestResponse, theme: noir,
+      focus: [[391,189,547,392], [391,189,547,392], [391,218,547,392]], // phone focus
       steps: [
         '<p>Think it through from one prisoner’s side.</p><p><strong>If my partner stays silent,</strong> I can serve 1 year by staying silent, or walk free by confessing. Confessing is better.</p>',
         '<p><strong>If my partner confesses,</strong> I can serve 10 years by staying silent, or 5 by confessing. Confessing is better again.</p>',
@@ -39,9 +41,11 @@ export default {
       ] },
 
     { type: 'steps', stop: 'The dilemma', num: 4, bg: '#141416', flip: true, head: 'The dilemma', scene: S.dilemma, theme: noir,
+      focus: [[454,212,503,359]], // phone focus
       steps: ['<p>Both prisoners did the sensible thing, and both ended up with 5 years. If they had both stayed silent, they would each have served 1. <strong>Each person’s best move leads to a result that’s worse for everyone.</strong> Nobody made a mistake; the structure of the choice did it.</p>'] },
 
     { type: 'steps', stop: 'It’s everywhere', num: 5, bg: '#2E2B24', head: 'It’s everywhere', scene: S.everywhere, theme: noir,
+      focus: [[195,268,446,313], [425,281,406,284], [592,258,486,343]], // phone focus
       steps: [
         '<p>The prisons are just the story. The same shape shows up whenever two sides each do better by grabbing an advantage, but both do worse when both grab:</p><p><strong>Two shops cutting prices.</strong> Each wins customers by cutting, so both cut, and both earn less.</p>',
         '<p><strong>Two countries in an arms race.</strong> Each feels safer building more weapons, so both build, and neither is safer.</p>',
@@ -49,6 +53,7 @@ export default {
       ] },
 
     { type: 'steps', stop: 'Play again', num: 6, bg: '#1E6B4E', flip: true, head: 'The way out: play again', scene: S.playAgain, theme: game,
+      focus: [null, null, null], // phone focus (step 2 automatic: the trophy for Tit for Tat is the point)
       steps: [
         '<p>In the story, the prisoners choose once. Real life is rarely like that: the same shops, countries and colleagues meet again and again. When the game repeats, today’s choice changes how the other side treats you tomorrow.</p>',
         '<p>In 1980, the political scientist <strong>Robert Axelrod</strong> ran a tournament: computer programs, each a strategy, played the prisoner’s dilemma against each other over and over. The winner was one of the simplest entries, <strong>Tit for Tat</strong>, sent in by Anatol Rapoport.</p>',

@@ -18,6 +18,7 @@
 // A group's picture plays over its jobs: job k of n plays [(k-0.55)/n, (k+0.45)/n] of --p (Started or Done plays it; the picture rests where the furthest marked job ends). Contract (STYLES.md): every sentence readable with scripts off (the controls only exist with scripts);
 // [data-mark] buttons report aria-pressed; [data-reset] clears everything; VA.register makes each group a beat.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { stateCss, stateJs } from '../kit/state.js';
@@ -58,7 +59,7 @@ export default async function tracker(piece) {
   const bar = `<div class="bar ctl" role="region" aria-label="Your progress"><div class="bar-in"><span class="bt">${esc(piece.short || piece.title)}</span><div class="pbar"><i id="pfill"></i></div><span class="bc"><b id="bn">0</b> of <span id="bt">${total}</span> done</span><button type="button" class="reset" data-reset>Reset</button></div><p class="nosave" id="nosave" hidden></p></div>`;
   const how = piece.how ? `<section class="how"><div class="wrap"><h2>${esc(piece.how.head)}</h2><div class="howt">${piece.how.html}</div></div></section>` : '';
   const shortV = piece.short_ ? `<section class="shortv"><div class="wrap"><h2>${esc(piece.short_.head)}</h2><div class="shortt">${piece.short_.html}</div></div></section>` : '';
-  const foot = `<footer><div class="wrap">${boardChip(piece.board, 'Tracker', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>`;
+  const foot = `<footer><div class="wrap">${boardChip(piece.board, 'Tracker', piece.lookName)}${credit(piece.source)}</div></footer>`;
 
   const css = `
 :root{--ink:${th.ink};--acc:${th.accent};--ok:${th.ok};--muted:${th.muted};--card:${th.card};--head:${th.head};--font:${th.font};--mono:${th.mono}}

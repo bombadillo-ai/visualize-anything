@@ -22,6 +22,7 @@
 // each part opening builds its pictures over ~2.2 s; Motion switch; VA.register makes each part a beat (go(i) opens part i);
 // keys: left/right step parts, Escape closes; tags are buttons >= 44 px; phone crops the stage to the part.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -165,7 +166,7 @@ ${hero.scene ? `<div class="scene pic" style="--p:1">${hero.scene()}</div>` : ''
 </div></section>
 ${closing ? `<section class="clos" aria-label="${esc(closing.head)}"><div class="wrap clos-grid"><div><h2>${esc(closing.head)}</h2><div class="ct">${closing.html}</div></div><div class="pic scene clpic" style="--p:1">${closing.scene()}</div></div></section>` : ''}
 <section class="outro"><div class="wrap"><h2>${esc(outro.head)}</h2><div class="ot">${outro.html}</div></div></section></main>
-<footer><div class="wrap">${boardChip(piece.board, 'Explorer', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>
+<footer><div class="wrap">${boardChip(piece.board, 'Explorer', piece.lookName)}${credit(piece.source)}</div></footer>
 <script>${playJs}</script><script>${js}</script></body></html>`;
   return addSources(html, loadSources(piece.text || piece.id), { ink: 'var(--ink)', accent: 'var(--acc)', font: 'var(--body)' });
 }

@@ -28,7 +28,7 @@ You need **Node.js 20 or newer** and a **Chrome-type browser** (Google Chrome, C
 3. **The build.** Claude writes the piece by the recipe in `skills/visualize-anything/RECIPE.md`. It then builds the piece and runs the automatic checks (labels clipped or overlapping, motion that isn't finished in time, every sentence present, nothing loaded from outside). Finally it looks at screenshots on a wide screen and a phone, three passes.
 4. **The page.** You get `build/pieces/<id>/index.html`, which works offline apart from fonts.
 
-Page styles: **scrolling story** (the default), **storybook**, **slide deck**, **pamphlet** (prints to a sheet), **checklist** (ticks are saved), **infographic poster** and **mixed**.
+Page styles, chosen by what the reader will do with the page: to read it through, **scrolling story** (the default), **storybook**, **slide deck**, **pamphlet** (prints to a sheet), **infographic poster** and **mixed**; to get it done, **checklist** (ticks are saved) and **project brief**; to choose, **options** and **path finder**; to look it up, **catalogue**; to explore, **explorer**; to keep track, **tracker**; to learn it, **flashcards**.
 
 ## Your workspace
 

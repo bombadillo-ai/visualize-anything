@@ -21,6 +21,7 @@
 // Contract (STYLES.md): every sentence readable with scripts off (the markup carries --p:1; lists show finished); the picture
 // of each block plays from its start state when it arrives; the Motion switch turns it off; VA.register makes each picture a beat.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -197,7 +198,7 @@ ${nav}
 <header class="hero dots" id="top"><div class="wrap hero-grid"><div><p class="kick">${esc(hero.kicker)}</p><h1>${esc(hero.title)}</h1>${hero.chips && hero.chips.length ? `<ul class="hchips">${hero.chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}<div class="lede">${hero.lede}</div>${hero.note ? `<p class="note">${hero.note}</p>` : ''}</div>
 <div class="scene stage hero-stage" data-beat="hero" data-label="${esc(hero.kicker)}" style="--p:1">${hero.scene()}</div></div></header>
 <main>${body}</main>
-<footer><div class="wrap">${boardChip(piece.board, 'Project brief', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>
+<footer><div class="wrap">${boardChip(piece.board, 'Project brief', piece.lookName)}${credit(piece.source)}</div></footer>
 <script>${playJs}</script><script>${js}</script></body></html>`;
   return addSources(html, loadSources(piece.text || piece.id), { ink: 'var(--ink)', accent: 'var(--acc)', font: 'var(--font)' });
 }

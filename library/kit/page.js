@@ -43,6 +43,22 @@ export function scrub(frames, alt, hint = 'Move across the picture') {
 export const boardChip = (b, style, look) =>
   `<div class="board-chip" title="The Visualizer Board settings this piece was made with">Art ${b.art} · Creativity ${b.creativity} · Motion ${b.motion} · ${esc(style)}${look ? ' · ' + esc(look) : ''}</div>`;
 
+// The credit under every piece (7 Dec 2026): "Visualize Anything" links to the public website,
+// and our own pieces add the company line. The public export sets HOUSE.owner to null: pieces people
+// make with the plugin are theirs, so they get the linked credit but no Bombadillo copyright.
+export const HOUSE = { site: 'https://visualize-anything.bombadillo-ai.com', siteLabel: 'visualize-anything.bombadillo-ai.com', owner: null, ownerSite: 'https://bombadillo-ai.com', year: 2026 };
+const creditA = (href, text) => `<a href="${href}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">${text}</a>`;
+export function credit(source, cls = '') {
+  const s = esc(source || '');
+  const linked = s.includes('Visualize Anything') ? s.replace('Visualize Anything', creditA(HOUSE.site, 'Visualize Anything')) : `Made with ${creditA(HOUSE.site, 'Visualize Anything')}.${s ? ' ' + s : ''}`;
+  return `<p${cls ? ` class="${cls}"` : ''}>${linked}</p>${houseLine()}`;
+}
+// The short line alone (the site, and the company where HOUSE.owner is set): for tight spots such as a deck's last slide.
+export function houseLine() {
+  const house = HOUSE.owner ? `${creditA(HOUSE.site, HOUSE.siteLabel)} · © ${HOUSE.year} ${creditA(HOUSE.ownerSite, esc(HOUSE.owner))}` : `Made with ${creditA(HOUSE.site, 'Visualize Anything')} · ${creditA(HOUSE.site, HOUSE.siteLabel)}`;
+  return `<p class="va-house" style="font-size:.86em;opacity:.85;margin:4px 0 0">${house}</p>`;
+}
+
 // Motion level → what's allowed (the board rules).
 export const motionRules = (m) => ({
   autoplay: m >= 3,          // 1-2: nothing plays by itself

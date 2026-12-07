@@ -20,6 +20,7 @@
 // (aria-pressed, saved with VAState), "Not yet" clears it and moves on; Shuffle / In order; "Only the ones I don't know yet";
 // Reset ([data-reset]). VA.register makes each card a beat: go(i) shows card i turned over and starts its back's build.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { stateCss, stateJs } from '../kit/state.js';
@@ -60,7 +61,7 @@ export default async function flashcards(piece) {
 
   const cl = piece.closing;
   const closeHtml = cl ? `<section class="rb close${cl.dark ?? dark(cl.bg) ? ' dk' : ''}" style="--bg:${cl.bg}"><div class="wrap rb-in"><div class="rb-txt"><h2>${cl.head}</h2><div class="rb-body">${cl.html}</div></div><div class="scene pic rb-pic" style="--p:1">${cl.scene()}</div></div></section>` : '';
-  const footer = `<footer style="--bg:${th.deep}"><div class="wrap">${boardChip(piece.board, 'Flashcards', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>`;
+  const footer = `<footer style="--bg:${th.deep}"><div class="wrap">${boardChip(piece.board, 'Flashcards', piece.lookName)}${credit(piece.source)}</div></footer>`;
   const bar = `<div class="bar" role="region" aria-label="What you know"><div class="bar-in"><span class="bt">${esc(piece.short || piece.title)}</span><span class="bc">Known <b id="kn">0</b> of ${N}</span><span class="pips" aria-hidden="true">${pips}</span><button type="button" class="reset" data-reset>Reset</button></div></div>`;
   const hbg = hero.bg || th.deep;
 

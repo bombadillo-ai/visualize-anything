@@ -16,6 +16,7 @@
 // marks live in localStorage through kit/state.js (the heart is [data-mark] with aria-pressed; [data-reset] clears everything);
 // VA.register makes the key beat 0 and each card a beat (go(i) opens card i-1 and builds its picture from its start state).
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { stateCss, stateJs } from '../kit/state.js';
@@ -70,7 +71,7 @@ export default async function catalogue(piece) {
 <ul class="grid" id="grid">${cardHtml}</ul>
 <p class="none" id="none" hidden>No cards match. Clear the search, or choose All.</p></div></section>
 </main>
-<footer class="foot"><div class="wrap">${boardChip(piece.board, 'Catalogue', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>
+<footer class="foot"><div class="wrap">${boardChip(piece.board, 'Catalogue', piece.lookName)}${credit(piece.source)}</div></footer>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" aria-hidden="true"><div class="sheet-card" id="sheetcard">
 <button class="sclose" type="button" id="sclose" aria-label="Close this card">×</button>
 <div class="spic scene" id="spic" style="--p:1"></div>

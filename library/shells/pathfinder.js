@@ -41,6 +41,7 @@
 //   g[data-ring]                           the you-are-here pin (the shell moves it)
 //   In the markup everything is lit (windows already 'on') so that, with scripts off, the whole map is finished.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { stateCss, stateJs } from '../kit/state.js';
@@ -95,7 +96,7 @@ ${read}
     </div>
   </div></div></section>
 <section class="closing"><div class="wrap"><div class="cl"><h2>${esc(close.head)}</h2>${close.html}</div></div></section>
-<footer><div class="wrap">${boardChip(piece.board, 'Path finder', piece.lookName)}<p>${esc(piece.source)}</p></div></footer>`;
+<footer><div class="wrap">${boardChip(piece.board, 'Path finder', piece.lookName)}${credit(piece.source)}</div></footer>`;
 
   const css = `
 :root{--ink:${th.ink};--acc:${th.accent};--navy:${th.accent2};--paper:${th.paper};--desk:${th.desk};--plate:${th.plate};--muted:${th.muted};--head:${th.head};--body:${th.body};--rule:${th.rule}}

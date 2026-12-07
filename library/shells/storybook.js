@@ -28,6 +28,7 @@
 //     } ] }
 // Words may carry sources: fx('phrase', 'id') from kit/sources.js; the shell calls addSources.
 import { esc } from '../kit/hand.js';
+import { credit } from '../kit/page.js';
 import { sceneCss } from '../kit/scene.js';
 import { playCss, playJs } from '../kit/play.js';
 import { boardChip } from '../kit/page.js';
@@ -65,7 +66,7 @@ export default async function storybook(piece) {
 <div class="pic">${pg.scene()}</div>
 ${(pg.boxes || [pg]).map(one).join('\n')}
 ${pg.extra ? `<div class="xtra">${pg.extra}</div>` : ''}
-${i === n - 1 ? `<div class="colo">${boardChip(piece.board, 'Storybook', piece.lookName)}<p>${esc(piece.source)}</p></div>` : ''}
+${i === n - 1 ? `<div class="colo">${boardChip(piece.board, 'Storybook', piece.lookName)}${credit(piece.source)}</div>` : ''}
 </section>`;
   });
 
@@ -97,7 +98,9 @@ ${wsCss}
 .js,.js body{height:100%;overflow:hidden}
 .js .pgbox{position:fixed;left:0;right:0;top:0;bottom:64px;background:${ui.page}}
 .js .pg{position:absolute;inset:0;display:none;margin:0;max-width:none;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.js .pg.cur{display:block;z-index:2}.js .pg.leave{z-index:3}.js .pg.enter{z-index:4}.js .pg.under{z-index:1}
+.js .pg.cur{display:block;z-index:2}
+/* phones: the picture and its words sit together in the middle of the screen, not at the top over empty page */
+html.js:not(.book) .pg.cur{display:flex;flex-direction:column;justify-content:safe center}.js .pg.leave{z-index:3}.js .pg.enter{z-index:4}.js .pg.under{z-index:1}
 .js .pic svg{max-height:56dvh;margin:0 auto}
 .js .wd{margin:14px 14px 22px;transform:none!important;opacity:1!important}
 .js .wd.hk{transform:none;opacity:1}

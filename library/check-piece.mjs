@@ -25,6 +25,7 @@ import { dirname, join, resolve } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { launch, workspace, pieceDir } from './lib/env.mjs';
 import { phoneLabels } from './lib/phone-labels.mjs';
+import { HOUSE } from './kit/page.js';
 
 const args = process.argv.slice(2);
 const id = args.find((a) => !a.startsWith('--'));
@@ -153,6 +154,8 @@ function docSentences(report = fail) {
   let allowed = [];
   const srcFile = join(textDir, 'sources.json');
   if (existsSync(srcFile)) allowed = (JSON.parse(readFileSync(srcFile, 'utf8')).sources || []).map((x) => x.url).filter(Boolean);
+  // the credit line's own links (kit/page.js HOUSE) are not source links
+  allowed.push(HOUSE.site, ...(HOUSE.owner ? [HOUSE.ownerSite] : []));
   return { norm, sentences, allowed };
 }
 
@@ -297,6 +300,9 @@ async function diff(a, b) {
   await p.close(); return r;
 }
 
+// motions timed past the picture's end (--b > 1) never finish where the scene plays 0 → 1; some styles play further on purpose, so a warning
+{ const late = (readFileSync(page, 'utf8').match(/--b:\s*([\d.]+)/g) || []).map((m) => +m.split(':')[1]).filter((b) => b > 1.001);
+  if (late.length) warn(`motion: ${late.length} motion(s) end after p = 1 (--b up to ${Math.max(...late).toFixed(2)}); check they finish where this style plays its pictures`); }
 // pinned pictures on a phone (recipe v4.1): each step's labels in view must mostly read at 9 px or more
 if (style === 'story' || style === 'mixed') {
   const r = await phoneLabels(browser, pathToFileURL(page).href, [[390, 844]]);
