@@ -102,7 +102,7 @@ ${playCss}
 .js .pic{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;height:100%}
 .js .pic .scene{width:100%}.js .pic .scene>svg{max-height:calc(100vh - var(--bar) - var(--ctl) - 30px);max-height:calc(100dvh - var(--bar) - var(--ctl) - 30px)}
 .js .words{overflow-y:auto;display:flex;flex-direction:column;justify-content:center;min-width:0;max-height:100%}
-.js .beats{display:grid}.js .beat{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.3,1),visibility 0s .6s;margin:0}
+.measuring .beat{transform:none!important;transition:none!important}.js .beats{display:grid}.js .beat{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.3,1),visibility 0s .6s;margin:0}
 .js .beat.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .3s,transform .6s cubic-bezier(.2,.9,.3,1) .3s,visibility 0s}
 .js .beat.before{transform:translateY(-30px)}
 .js .dsec.band{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding-bottom:6px}
@@ -179,8 +179,9 @@ document.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.
   z.innerHTML='<div class="zbar"><span>Drag to look around</span><button type="button">Close</button></div><div class="zpan"></div>';var c=sc.cloneNode(true);c.classList.add('play');z.querySelector('.zpan').appendChild(c);document.body.appendChild(z);
   var pan=z.querySelector('.zpan');pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2;var x=z.querySelector('button');x.focus();function close(){z.remove();b.focus()}x.addEventListener('click',close);z.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}})})});
 // fit: a slide whose words run past the window shrinks its words column (or, on a phone, the whole slide) until it fits
-function fit(){var narrow=window.matchMedia('(max-width:860px)').matches;secEls.forEach(function(s){var w=narrow?s:s.querySelector('.words');if(!w)return;
-  w.style.zoom='';var z=1,min=narrow?.8:.6;while(w.scrollHeight>w.clientHeight+1&&z>min){z=+(z-.04).toFixed(2);w.style.zoom=z}})}
+// measuring: hidden beats wait 30px lower (their slide-up); that offset is not overflow, so measure with it off
+function fit(){var narrow=window.matchMedia('(max-width:860px)').matches;document.documentElement.classList.add('measuring');secEls.forEach(function(s){var w=narrow?s:s.querySelector('.words');if(!w)return;
+  w.style.zoom='';var z=1,min=narrow?.8:.6;while(w.scrollHeight>w.clientHeight+1&&z>min){z=+(z-.04).toFixed(2);w.style.zoom=z}});document.documentElement.classList.remove('measuring')}
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var ft=0;addEventListener('resize',function(){clearTimeout(ft);ft=setTimeout(fit,120)});
 VA.addSwitch();VA.loops('.scene');
 VA.onMotion(function(on){if(cur<0)return;var b=beats[cur],sc=secs[b.sec].scene;if(!on)VA.setP(sc,b.k===b.n-1?1:b.b)});

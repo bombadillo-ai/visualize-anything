@@ -50,7 +50,9 @@ async function doctor() {
   else ok('Workspace', ws + (cfg.ownKit ? ' (own kit)' : ''));
   try { env.puppeteer(); ok('Browser control (puppeteer-core)', 'installed'); } catch { bad('Browser control (puppeteer-core)', 'run  va setup'); }
   try { ok('A Chrome-type browser', env.browserPath()); } catch (e) { bad('A Chrome-type browser', e.message); }
-  try { const dir = join(ws, 'build'); mkdirSync(dir, { recursive: true }); accessSync(dir, constants.W_OK); ok('Somewhere to build', dir); } catch { bad('Somewhere to build', `make ${join(ws, 'build')} writable`); }
+  // never create anything here: before setup, test the nearest folder that exists (setup refuses a folder that already has files)
+  { const dir = join(ws, 'build'); let t = dir; while (!existsSync(t) && dirname(t) !== t) t = dirname(t);
+    try { accessSync(t, constants.W_OK); ok('Somewhere to build', dir + (t === dir ? '' : ' (made by setup)')); } catch { bad('Somewhere to build', `make ${t} writable`); } }
   has('ffmpeg') ? opt('ffmpeg', 'found (only for video pieces and voice)') : opt('ffmpeg', 'not found; only needed for video pieces');
   has('cwebp') ? opt('cwebp', 'found (only for video pieces)') : opt('cwebp', 'not found; only needed for video pieces');
   { const { mode, roles } = resolveRouting(cfg); opt('Model routing', `${mode}: plans on ${roles.planner}, builds on ${roles.builder}, reviews on ${roles.reviewer}, looks up on ${roles.scout}`.replace(/inherit/g, 'the session model')); }
@@ -66,7 +68,9 @@ async function setup() {
   const cfgFile = join(ws, '.va', 'config.json');
   const cfg = env.wsConfig(ws);
   // never adopt a folder that holds other things: a workspace is empty, or was made by setup
-  if (existsSync(ws) && readdirSync(ws).filter((f) => !f.startsWith('.')).length && !existsSync(cfgFile) && !args.includes('--force')) {
+  // an empty build/ folder (older versions of doctor made one) does not count as files
+  const others = existsSync(ws) ? readdirSync(ws).filter((f) => !f.startsWith('.') && !(f === 'build' && !readdirSync(join(ws, f)).length)) : [];
+  if (others.length && !existsSync(cfgFile) && !args.includes('--force')) {
     console.error(`✗ ${ws} already has files in it and isn't a Visualize Anything workspace. Pick an empty or new folder with --home, or add --force to use it anyway.`); return 1;
   }
   for (const d of ['pieces', 'build', '.va']) mkdirSync(join(ws, d), { recursive: true });
