@@ -1,0 +1,8 @@
+# Brief: phases of the Moon (storybook)
+
+- **Style:** storybook (`library/shells/storybook.js`; contract `library/STYLES.md`; example `library/pieces/tortoise-hare/`). Built from this document alone. One short idea per page (about 10-12 pages); words set into each picture a different way; every sentence of the document appears in order.
+- **Look (assigned; don't change it):** cyanotype sun prints: Prussian-blue #1F4E8C grounds with white and pale-blue #CFE3F5 shapes, as if laid on paper and exposed (soft edges, slight brush marks at the borders, uneven blue), botanical-print feel; one warm pane only for the Sun (a pale gold #F3D27A). Fonts: "Cormorant Garamond" (headings, italic labels) and "Lora" (body). Pages alternate deep blue and pale blue paper.
+- **The one device carried through:** **the orbit diagram seen from above** (Sun light coming from one side, Earth in the middle, the Moon at eight stations, each half-lit) paired with **"what we see from Earth"** beside it: every page shows where the Moon is on the orbit and the shape it shows us.
+- **Pages:** no light of its own; the Sun lights half; how much of the lit half we see; the eight phases (one page each or two to a page, each with the orbit position and the shape); how long the cycle takes (a ring of 29.5 day-marks; the document's explanation of the extra two days as a small Earth-moving-along arc); waxing or waning (right-side lit = growing, as the document says); not Earth's shadow (a crossed-out shadow cone vs the eclipse); the short version.
+- **Motion:** each page prints itself in (the blue develops, shapes appear as if exposed), then loops (the Moon gliding along its orbit, the terminator moving).
+- **Sources:** `fx()`, at most one per paragraph.

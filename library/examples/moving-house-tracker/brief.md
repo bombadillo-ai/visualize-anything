@@ -1,0 +1,4 @@
+# Moving house, as a tracker (brief)
+Style: tracker (`shells/tracker.js`), no `text` (own document). Look: moving boxes and a road between two houses. Kraft-card boxes with black stencil lettering and red FRAGILE tape, the old house on the left, the new house on the right, a van on the road.
+Device carried through: boxes travel. Hero = summary picture (boxes ride the road, the new house fills as jobs are done). Group pictures: calendar and clear-out crates; confirmed paper, tape, post, address board, utilities; labelled boxes, first-night box, defrosting freezer, movers' list; meters, cupboards, keys, beds; kitchen and bathroom, doctor, box check, neighbours.
+Page colours per group: pale blue, pale mint, warm white, dark navy, pale yellow. Fonts: Saira Stencil One (heads), Work Sans (text). Tone 4, Motion 5.

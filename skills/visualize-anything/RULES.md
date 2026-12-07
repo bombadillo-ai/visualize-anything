@@ -59,6 +59,10 @@ Left is creative and whimsical, right is business professional. Tone sets the *k
 | 7-8 Business | Story, deck, pamphlet, checklist, poster; never storybook | Editorial fonts (no bubble or novelty faces); a restrained palette; familiar icons and business diagrams (2×2, flow, timeline, org chart, table); an analogy only if it's explained before it's used | Plain business register; every acronym and code defined |
 | 9-10 Boardroom | Story, deck, pamphlet | Clean consulting style: charts and tables first, little decoration, Motion at most 4 | Crisp, numbers first |
 
+**What a professional piece looks like (Tone 8-10).** A report or plan whose layout is right for business, with the pictures still leading: one idea from the subject's world carries the whole page (for a channel plan, a transit map where every topic is a line); the finding and the key figures sit in the first screen over a full-width picture; then calm two-column bands, true chart forms (bar rows, a mix bar, a timeline drawn as a route), cards for options, a short verdict per section; one type family; a deep colour band at the top, white below, a few colours that each carry meaning. The picture is a working diagram, not a cartoon.
+
+**Fonts, at any Tone:** stay away from bubble and rounded display fonts (Baloo, Fredoka, Bagel Fat One, Lilita One, M PLUS Rounded and the like); they make a piece look childlike and cartoony, and the pictures already carry the drawing. Once in a while is fine below Tone 4; never from 5 up.
+
 **From 7 up, always:** show the key before the picture that uses it (what each colour or symbol means); define every acronym and code the text uses, or ask the person; colours never suggest who owns something unless the text says so; common icons over invented ones; memes off; nothing a reader has to leap to understand.
 
 ### Motion: how much moves

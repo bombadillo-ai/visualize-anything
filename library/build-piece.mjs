@@ -2,7 +2,7 @@
 // Build a finished piece: <workspace>/pieces/<id>/piece.js (or examples/<id>) → <workspace>/build/pieces/<id>/index.html
 // (one self-contained page). The workspace is this library/ here, ~/Visualize Anything for others (lib/env.mjs).
 //   node library/build-piece.mjs water-cycle [more ids…]
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { workspace, pieceDir } from './lib/env.mjs';
@@ -23,7 +23,10 @@ for (const id of process.argv.slice(2)) {
   const bodyIn = html.match(/<body>([\s\S]*)<\/body>/)[1];
   writeFileSync(path.join(out, 'artifact.html'), head + '\n' + bodyIn);
   // what the checker and the library need to know: the page style, and which text it tells (a style variant names its base text)
-  writeFileSync(path.join(out, 'meta.json'), JSON.stringify({ id, style: piece.style, text: piece.text || id, title: piece.title }, null, 1));
+  // saves: the style remembers the reader's marks (library/styles.json), so check-piece tests that a mark survives a reload
+  const stylesFile = path.join(dir, '..', '..', 'styles.json');
+  const saves = existsSync(stylesFile) && !!(JSON.parse(readFileSync(stylesFile, 'utf8')).styles.find((x) => x.id === piece.style) || {}).saves;
+  writeFileSync(path.join(out, 'meta.json'), JSON.stringify({ id, style: piece.style, text: piece.text || id, title: piece.title, saves }, null, 1));
   console.log(`${path.relative(process.cwd(), path.join(out, 'index.html'))}  ${(html.length / 1024).toFixed(0)} KB`);
 }
 process.exit(bad ? 1 : 0);

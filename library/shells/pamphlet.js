@@ -84,7 +84,8 @@ table.mini.dashed td{border-top:1.5px dashed var(--ink)}
 @media (max-width:720px){.row.recipe .txt p,.row.recipe .txt .pull{font-size:inherit}}
 .foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
 .foot .board-chip{background:rgba(0,0,0,.07)}
-@media print{.foot .board-chip{display:none!important}}.foot p{margin:0;flex:1 1 320px}
+@media print{.foot .board-chip{display:none!important}}
+.sc-rp{position:absolute;right:6px;top:6px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.86);color:#222;font:600 15px/28px system-ui,sans-serif;text-align:center;cursor:pointer;padding:0;opacity:.75}.sc-rp:hover,.sc-rp:focus-visible{opacity:1}@media (max-width:700px){.sc-rp{width:46px;height:46px;font-size:19px;line-height:44px}}@media print{.sc-rp{display:none!important}}.foot p{margin:0;flex:1 1 320px}
 .sheet .src-list{flex:1 1 100%;font-size:11.5px;line-height:1.3;color:var(--ink)}.sheet .src-list ol{margin:2px 0 0;padding-left:18px}.sheet .src-list li{margin:0 0 1px}
 ${sceneCss}
 ${playCss}
@@ -184,9 +185,20 @@ function replay(){pending=[];clearTimeout(timer);window.scrollTo(0,0);
   if(VA.motion()){root.classList.add('unfold');blocks.forEach(function(b){b.classList.remove('seen');bio&&bio.observe(b)})}
   init()}
 document.querySelector('[data-replay]').addEventListener('click',replay);
+// Print. Some viewers (a page shown inside another site's frame, like claude.ai) block window.print() silently: then try
+// a copy of the sheet in its own tab, and if that's blocked too, say so (5 Dec 2026: a print button that silently did nothing).
+var printed=false;
 document.querySelector('[data-print]').addEventListener('click',function(){
-  scenes.forEach(function(el){VA.setP(el,1)});window.print()});
-window.addEventListener('beforeprint',function(){scenes.forEach(function(el){VA.play(el,1,1,0)})});
+  scenes.forEach(function(el){VA.setP(el,1)});printed=false;try{window.print()}catch(e){}
+  setTimeout(function(){if(printed)return;var w=null;
+    try{w=window.open('','_blank');if(w){w.document.open();var c=root.cloneNode(true);[].slice.call(c.querySelectorAll('script,.sc-rp')).forEach(function(x){x.remove()});w.document.write('<!doctype html>'+c.outerHTML);w.document.close();w.focus();setTimeout(function(){try{w.print()}catch(e){}},900);return}}catch(e){}
+    var h=document.querySelector('.hint');if(h)h.textContent='This viewer blocks printing. Open the sheet on its own page (or download it), then print: it fits one Letter or A4 sheet.'},700)});
+window.addEventListener('beforeprint',function(){printed=true;scenes.forEach(function(el){VA.play(el,1,1,0)})});
+// A small replay button on every moving picture, so a picture can be watched again where it is (5 Dec 2026: for a
+// knot, watching it being tied is the point).
+scenes.forEach(function(el){if(getComputedStyle(el).position==='static')el.style.position='relative';
+  var b=document.createElement('button');b.type='button';b.className='sc-rp';b.textContent='\u21ba';b.title='Replay this picture';b.setAttribute('aria-label','Replay this picture');
+  b.addEventListener('click',function(e){e.stopPropagation();el._arrived=true;pending=pending.filter(function(x){return x!==el});VA.play(el,0,1,ms(el))});el.appendChild(b)});
 function current(){var best=0,bd=1e9,c=innerHeight/2;scenes.forEach(function(el,i){var r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-c);if(d<bd){bd=d;best=i}});return best}
 VA.register({count:scenes.length,
   go:function(i){var el=scenes[i];el.scrollIntoView({block:'center',behavior:'instant'});el._arrived=true;pending=pending.filter(function(x){return x!==el});VA.play(el,0,1,ms(el))},

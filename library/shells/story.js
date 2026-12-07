@@ -38,7 +38,7 @@ export default async function story(piece) {
       body += `<section class="steps-sec sec${s.flip ? ' flip' : ''}${th.dark ? ' dark' : ''}"${id}${bg}><div class="wrap">
         ${s.kicker ? `<p class="sec-kicker">${esc(s.kicker)}</p>` : ''}<div class="steps-head">${s.num ? `<span class="num">${s.num}</span>` : ''}${headTag(s.head)}</div>
         <div class="steps-grid"><div class="steps">${s.steps.map((t, i) => `<div class="step"><div class="card">${t}</div></div>`).join('')}</div>
-        <div class="stage"><div class="scene" data-mode="steps">${s.scene()}</div><button class="zoom" type="button" aria-label="Enlarge the picture">⤢ Enlarge</button></div></div></div></section>`;
+        <div class="stage"${s.camera === false ? ' data-cam="0"' : ''}${s.focus ? ` data-focus="${esc(JSON.stringify(s.focus))}"` : ''}><div class="scene" data-mode="steps">${s.scene()}</div><button class="zoom" type="button" aria-label="Enlarge the picture">⤢ Enlarge</button></div></div></div></section>`;
     } else if (s.type === 'timeline') {
       body += `<section class="tl-sec sec${th.dark ? ' dark' : ''}"${id}${bg}><div class="tl-stage"><div class="wrap tl-top">
         <div class="steps-head">${s.num ? `<span class="num">${s.num}</span>` : ''}${headTag(s.head)}</div><div class="tl-intro">${s.intro}</div>
@@ -123,7 +123,11 @@ h2{font:700 clamp(30px,3.6vw,50px)/1.08 var(--head-font,'Source Serif 4',Georgia
 .js .steps-sec .steps-head:after{content:'';position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--page,var(--bg)),transparent);pointer-events:none}
 .js .steps-sec .stage{top:calc(var(--nav) + var(--sh,110px) + env(safe-area-inset-top,0px));height:calc(100vh - var(--nav) - var(--sh,110px))}
 .js .steps-sec .stage .scene>svg{max-height:calc(100vh - var(--nav) - var(--sh,110px) - 24px)}}
-@media (max-width:860px){.js .stage .zoom{display:block;position:absolute;right:10px;bottom:14px;z-index:3;font:600 13px/1 system-ui,sans-serif;background:rgba(20,24,33,.82);color:#fff;border:0;border-radius:99px;padding:9px 13px}}
+/* phones: the camera (script) frames the part of the picture each step is about, in a full-width stage */
+@media (max-width:860px){.js .steps-sec.cam .stage{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:4px 0 40px}
+.js .steps-sec.cam .stage .zoom{bottom:4px;padding:7px 12px}
+.js .steps-sec.cam .stage .scene>svg{width:100vw;height:46vh;height:46svh;max-height:none}}
+@media (max-width:860px){.js .stage .zoom{display:block;position:absolute;right:10px;bottom:4px;z-index:3;font:600 13px/1 system-ui,sans-serif;background:rgba(20,24,33,.82);color:#fff;border:0;border-radius:99px;padding:9px 13px}}
 .zoomer{position:fixed;inset:0;z-index:60;background:rgba(12,14,20,.92);display:flex;flex-direction:column}
 .zoomer .zbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;font:600 14px system-ui,sans-serif}
 .zoomer .zbar button{font:600 14px system-ui,sans-serif;background:#fff;color:#111;border:0;border-radius:99px;padding:8px 14px}
@@ -186,10 +190,10 @@ ${piece.extraCss || ''}
   .stop span{display:none}.stop{width:auto}.track{padding-top:12px}.track:before,.fill{top:19px;left:10px;right:10px}
   .hero{min-height:0;padding-top:24px}.hero-grid{grid-template-columns:1fr}
   .steps-grid,.flip .steps-grid{grid-template-columns:1fr;gap:0}.stage .scene>svg{max-height:48vh}.stage{order:-1;height:auto;top:var(--nav);z-index:2;padding:6px 0;background:inherit}
-  .steps-sec .stage{background:var(--page,var(--bg))}.steps-sec .stage:after{content:'';position:absolute;left:0;right:0;top:100%;height:44px;background:linear-gradient(var(--page,var(--bg)),transparent);pointer-events:none}.stage .scene>svg{max-height:42vh}
+  .steps-sec .stage{background:var(--page,var(--bg));padding-bottom:40px}.steps-sec .stage:after{content:'';position:absolute;left:0;right:0;top:100%;height:44px;background:linear-gradient(var(--page,var(--bg)),transparent);pointer-events:none}.stage .scene>svg{max-height:42vh}
   .tl-top{grid-template-columns:1fr;gap:6px}.tl-intro{font-size:15px;line-height:1.5}.tl-count{display:flex;align-items:baseline;gap:8px;padding:4px 12px;justify-self:start}.tl-count b{font-size:28px}
   .tl-stage{padding-top:14px}.num{font-size:56px}
-  .steps{padding:6vh 0 20vh}.step{min-height:70vh;align-items:flex-end}.card{font-size:min(var(--card-size,17px),18px);background:var(--card-bg,rgba(255,255,255,.93))}
+  .steps{padding:6vh 0 20vh}.step{min-height:70vh;align-items:center}.card{font-size:min(var(--card-size,17px),18px);background:var(--card-bg,rgba(255,255,255,.93))}
   .cmp-tag{font-size:10px;padding:5px 8px;top:8px}.cmp-hint{font-size:11px;white-space:nowrap;bottom:8px}
   .tbl{font-size:15px}.tbl tbody th{width:28%}
 }`;
@@ -212,8 +216,11 @@ function setStill(on){still=on;root.classList.toggle('still',on);root.classList.
   document.querySelectorAll('.tl-track').forEach(function(t){t.style.transform=''});
   document.querySelectorAll('.words').forEach(function(w){if(on)w.classList.add('seen')});
   document.querySelectorAll('svg').forEach(function(v){if(v.pauseAnimations&&!v.ownerSVGElement){if(on)v.pauseAnimations();else v.unpauseAnimations()}});tick()}
+var phoneQ=window.matchMedia('(max-width:860px)'),CAM=${piece.phoneCamera === false ? 'false' : 'true'};
+// where a step card counts as "centred": mid-screen on wide screens; on phones, the middle of the space under the pinned picture
+function refY(stg){if(!phoneQ.matches||!stg)return innerHeight*.5;var t=parseFloat(getComputedStyle(stg).top)||0;return Math.max(innerHeight*.5,(t+stg.offsetHeight+innerHeight)/2)}
 function target(s){var vh=innerHeight,r;
-  if(s.mode==='steps'){var st=s.el.closest('.steps-sec').querySelectorAll('.step'),a=st[0].getBoundingClientRect(),z=st[st.length-1].getBoundingClientRect();return clamp((vh*.5-a.top)/(z.bottom-a.top))}
+  if(s.mode==='steps'){var sq=s.el.closest('.steps-sec'),st=sq.querySelectorAll('.step'),a=st[0].getBoundingClientRect(),z=st[st.length-1].getBoundingClientRect();return clamp((refY(sq.querySelector('.stage'))-a.top)/(z.bottom-a.top))}
   if(s.mode==='track'){r=s.el.closest('.tl-sec').getBoundingClientRect();return clamp(-r.top/(r.height-vh))}
   if(s.mode==='pass'){r=s.el.getBoundingClientRect();if(s.el.getAttribute('data-pass')==='lit')return innerHeight+scrollY>=document.documentElement.scrollHeight-4?1:clamp((vh*.92-r.top)/(vh*.42));return clamp((vh*.95-r.top)/(vh*.62))}
   return null}
@@ -223,6 +230,43 @@ function apply(s,p){s.el.style.setProperty('--p',p.toFixed(4));
     // keep the head of the line a little past the middle of the screen; without a head, slide evenly
     if(hd){hd=hd.split(',').map(Number);var k=s.el.scrollWidth/hd[4],head=hd[0]+(hd[1]-hd[0])*clamp((p-hd[2])/(hd[3]-hd[2]));x=Math.min(room,Math.max(0,head*k-v.clientWidth*.58))}else x=p*room;
     s.el.style.transform='translateX('+(-x).toFixed(1)+'px)'}}
+// phones: a camera on each pinned picture. For step k it frames what moves in that step (the .k/.dw parts whose
+// motion falls in the step, measured at the step's own moment), or the piece's focus[k] box ([x,y,w,h] in the
+// picture's units, or 'all'); padded, at most 2.2× closer than the whole picture, and the whole picture when the part
+// is nearly as wide anyway. A section with no step worth framing keeps the plain layout. Off: piece.phoneCamera
+// = false, or camera: false on a section.
+var cams=[],camW=0;
+function camFrame(b,v,asp){var pad=Math.max(b[2],b[3])*.1+v[2]*.03,x=b[0]-pad,y=b[1]-pad,w=b[2]+2*pad,h=b[3]+2*pad;
+  x=Math.max(v[0],x);y=Math.max(v[1],y);w=Math.min(w,v[0]+v[2]-x);h=Math.min(h,v[1]+v[3]-y);
+  var mw=v[2]/2.2;if(w<mw){x-=(mw-w)/2;w=mw}
+  if(w/h<asp){var nw=h*asp;x-=(nw-w)/2;w=nw}else{var nh=w/asp;y-=(nh-h)/2;h=nh}
+  if(w>=v[2]*.8)return null;
+  x=Math.max(v[0],Math.min(x,v[0]+v[2]-w));y=h>=v[3]?v[1]+(v[3]-h)/2:Math.max(v[1],Math.min(y,v[1]+v[3]-h));return[x,y,w,h]}
+function camInit(){cams.forEach(function(c){cancelAnimationFrame(c.af)});cams=[];camW=innerWidth;
+  document.querySelectorAll('.steps-sec').forEach(function(sec){var stg=sec.querySelector('.stage'),sc=stg&&stg.querySelector('.scene'),sv=sc&&sc.querySelector('svg');
+    if(!sv||!sv.getAttribute('viewBox'))return;if(!sv.dataset.vb0)sv.dataset.vb0=sv.getAttribute('viewBox');
+    sv.setAttribute('viewBox',sv.dataset.vb0);sec.classList.remove('cam');
+    if(!CAM||stg.dataset.cam==='0'||!phoneQ.matches)return;
+    var v=sv.dataset.vb0.split(/[\\s,]+/).map(Number),n=sec.querySelectorAll('.step').length,fx=null;try{fx=JSON.parse(stg.dataset.focus||'null')}catch(e){}
+    sec.classList.add('cam');var R=sv.getBoundingClientRect(),W=R.width,H=R.height;if(!W||!H){sec.classList.remove('cam');return}
+    var s=Math.min(W/v[2],H/v[3]),ox=(W-v[2]*s)/2,oy=(H-v[3]*s)/2,p0=sc.style.getPropertyValue('--p'),els=[].slice.call(sv.querySelectorAll('.k,.dw')),boxes=[],any=false;
+    for(var k=0;k<n;k++){var b=null;
+      if(fx&&fx[k]!=null){b=fx[k]==='all'?null:fx[k]}
+      else{sc.style.setProperty('--p',((k+.5)/n).toFixed(4));var lo=k/n,hi=(k+1)/n,u=null;
+        els.forEach(function(e){var a=e.getAttribute('style')||'',ta=parseFloat((a.match(/--a:\\s*([\\d.]+)/)||[])[1]),tb=parseFloat((a.match(/--b:\\s*([\\d.]+)/)||[])[1]);if(!(ta<hi&&tb>lo))return;
+          var q=e.getBoundingClientRect();if(!q.width&&!q.height)return;
+          var x0=Math.max(v[0],v[0]+(q.left-R.left-ox)/s),y0=Math.max(v[1],v[1]+(q.top-R.top-oy)/s),x1=Math.min(v[0]+v[2],v[0]+(q.right-R.left-ox)/s),y1=Math.min(v[1]+v[3],v[1]+(q.bottom-R.top-oy)/s);
+          if(x1<=x0||y1<=y0||(x1-x0)*(y1-y0)>.6*v[2]*v[3])return;
+          u=u?[Math.min(u[0],x0),Math.min(u[1],y0),Math.max(u[2],x1),Math.max(u[3],y1)]:[x0,y0,x1,y1]});
+        if(u)b=[u[0],u[1],u[2]-u[0],u[3]-u[1]]}
+      var f=b?camFrame(b,v,W/H):null;boxes.push(f);if(f)any=true}
+    if(p0)sc.style.setProperty('--p',p0);else sc.style.removeProperty('--p');
+    if(!any){sec.classList.remove('cam');return}
+    cams.push({sec:sec,sv:sv,v:v,boxes:boxes,cur:-1,vb:v.slice(),af:0})});tick()}
+function camSet(c,b){c.vb=b;c.sv.setAttribute('viewBox',b.map(function(x){return +x.toFixed(1)}).join(' '))}
+function camGo(c,k){if(k===c.cur)return;var first=c.cur<0;c.cur=k;var to=c.boxes[k]||c.v,from=c.vb.slice();cancelAnimationFrame(c.af);
+  if(first||still){camSet(c,to);return}var t0=performance.now();
+  (function st(now){var t=Math.min(1,(now-t0)/520),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;camSet(c,from.map(function(a,i){return a+(to[i]-a)*e}));if(t<1)c.af=requestAnimationFrame(st)})(t0)}
 var raf=0;
 function frame(){raf=0;var moving=false;
   scenes.forEach(function(s){if(s.mode==='fixed')return;var t=still?1:target(s);if(t===null)return;
@@ -239,7 +283,8 @@ function frame(){raf=0;var moving=false;
   stops.forEach(function(s,j){s.classList.toggle('on',j<=h);s.classList.toggle('here',j===h)});
   if(h<0)fill.style.width='0';else{var a=stops[h].getBoundingClientRect(),tr=track.getBoundingClientRect();fill.style.width=(a.left+a.width/2-tr.left-30)+'px'}
   // which step card is current
-  document.querySelectorAll('.steps').forEach(function(ss){var cs=ss.querySelectorAll('.step'),best=-1,bd=1e9;cs.forEach(function(c,j){var q=c.getBoundingClientRect(),dd=Math.abs(q.top+q.height/2-innerHeight*.5);if(dd<bd){bd=dd;best=j}});cs.forEach(function(c,j){c.classList.toggle('cur',j===best)})});
+  document.querySelectorAll('.steps').forEach(function(ss){var sq=ss.closest('.steps-sec'),ry=refY(sq&&sq.querySelector('.stage')),cs=ss.querySelectorAll('.step'),best=-1,bd=1e9;cs.forEach(function(c,j){var q=c.getBoundingClientRect(),dd=Math.abs(q.top+q.height/2-ry);if(dd<bd){bd=dd;best=j}});cs.forEach(function(c,j){c.classList.toggle('cur',j===best)});
+    cams.forEach(function(c){if(c.sec===sq)camGo(c,best)})});
   if(moving)tick()}
 function tick(){if(!raf)raf=requestAnimationFrame(frame)}
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
@@ -262,9 +307,10 @@ document.querySelector('.msw').addEventListener('click',function(){setStill(!sti
 // phones: enlarge a pinned picture to pan around it (a copy at its current frame)
 function shH(){document.querySelectorAll('.steps-sec').forEach(function(sec){var h=sec.querySelector('.steps-head');if(h)sec.style.setProperty('--sh',h.offsetHeight+'px')})}shH();addEventListener('resize',shH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(shH);
 document.querySelectorAll('.stage .zoom').forEach(function(b){b.addEventListener('click',function(){var sc=b.parentNode.querySelector('.scene'),z=document.createElement('div');z.className='zoomer';z.setAttribute('role','dialog');z.setAttribute('aria-label','The picture, enlarged');
-  z.innerHTML='<div class="zbar"><span>Drag to look around</span><button type="button">Close</button></div><div class="zpan"></div>';var c=sc.cloneNode(true);c.style.setProperty('--p',getComputedStyle(sc).getPropertyValue('--p')||'1');c.classList.add('play');z.querySelector('.zpan').appendChild(c);document.body.appendChild(z);
+  z.innerHTML='<div class="zbar"><span>Drag to look around</span><button type="button">Close</button></div><div class="zpan"></div>';var c=sc.cloneNode(true),cv=c.querySelector('svg');if(cv&&cv.dataset.vb0)cv.setAttribute('viewBox',cv.dataset.vb0);c.style.setProperty('--p',getComputedStyle(sc).getPropertyValue('--p')||'1');c.classList.add('play');z.querySelector('.zpan').appendChild(c);document.body.appendChild(z);
   var pan=z.querySelector('.zpan');pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2;var x=z.querySelector('button');x.focus();x.addEventListener('click',function(){z.remove();b.focus()});z.addEventListener('keydown',function(e){if(e.key==='Escape'){z.remove();b.focus()}})})});
-setStill(still);tick();
+setStill(still);camInit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(camInit);
+addEventListener('resize',function(){if(innerWidth!==camW)camInit()});tick();
 })();${piece.extraJs || ''}`;
 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

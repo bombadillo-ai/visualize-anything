@@ -1,0 +1,268 @@
+{
+ "sources": [
+  {
+   "id": "fda-order",
+   "claim": "Read first the servings per container and the serving size.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "first take a look at the number of servings in the package (servings per container) and the serving size",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-units",
+   "claim": "Serving sizes are standardised, in familiar units such as cups or pieces, followed by the metric amount.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Serving sizes are standardized to make it easier to compare similar foods; they are provided in familiar units, such as cups or pieces, followed by the metric amount",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-notrec",
+   "claim": "The serving size shows what people typically eat or drink; it is not a recommendation.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "The serving size reflects the amount that people typically eat or drink. It is not a recommendation of how much you should eat or drink",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-double",
+   "claim": "All amounts on the label are for one serving; two servings means double the calories, nutrients and %DVs.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "you would need to double the nutrient and calorie amounts, as well as the %DVs, to see what you are getting in two servings",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-cal",
+   "claim": "Calories measure how much energy you get from one serving; 280 in the sample; four servings is 1,120.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "there are 280 calories in one serving of lasagna. What if you ate the entire package? Then, you would consume 4 servings, or 1,120 calories",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-2000",
+   "claim": "2,000 calories a day is a general guide; needs vary by age, sex, height, weight and activity.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "2,000 calories a day is used as a general guide for nutrition advice. Your calorie needs may be higher or lower and vary depending on your age, sex, height, weight, and physical activity level",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-dv",
+   "claim": "The %DV is the percentage of the Daily Value for a nutrient in one serving; Daily Values are reference amounts to consume or not exceed each day.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "The % Daily Value (%DV) is the percentage of the Daily Value for each nutrient in a serving of the food. The Daily Values are reference amounts (expressed in grams, milligrams, or micrograms) of nutrients to consume or not to exceed each day",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-math",
+   "claim": "You do not need to calculate; the label does the math and puts every nutrient on one 0 to 100 scale.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "the label (the %DV) does the math for you! It helps you interpret the nutrient numbers (grams, milligrams, or micrograms) by putting them all on the same scale for the day (0-100%DV)",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-5-20",
+   "claim": "Five percent DV or less per serving is low; twenty percent or more is high.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "5% DV or less of a nutrient per serving is considered low 20% DV or more of a nutrient per serving is considered high",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-sodium",
+   "claim": "Sodium at 37% DV is a high-sodium product; two servings give 74%.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "This product contains 37% DV for sodium, which shows that this is a HIGH sodium product (it has more than 20% DV for sodium). If you consumed 2 servings, that would provide 74% of the DV for sodium",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-less",
+   "claim": "Saturated fat, sodium and added sugars are the nutrients to get less of; Americans generally eat too much.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Nutrients to get less of: Saturated Fat, Sodium, and Added Sugars.",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-less2",
+   "claim": "Americans generally consume too much of them.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "and Americans generally consume too much of them",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-risk",
+   "claim": "Too much saturated fat and sodium is linked to higher risk of some conditions such as cardiovascular disease and high blood pressure.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Eating too much saturated fat and sodium, for example, is associated with an increased risk of developing some health conditions, like cardiovascular disease and high blood pressure",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-addedsugar",
+   "claim": "Added sugars are those added in processing, table sugar, syrups, honey and concentrated juices.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Added Sugars on the Nutrition Facts label include sugars that are added during the processing of foods (such as sucrose or dextrose), foods packaged as sweeteners (such as table sugar), sugars from syrups and honey, and sugars from concentrated fruit or vegetable juices",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-totalsugar",
+   "claim": "Total sugars include sugars naturally present in milk and fruit as well as added sugars.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Total Sugars on the Nutrition Facts label includes sugars naturally present in many nutritious foods and beverages, such as sugar in milk and fruit as well as any added sugars that may be present in the product",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-more",
+   "claim": "Dietary fiber, vitamin D, calcium, iron and potassium are the nutrients to get more of, because Americans generally do not get the recommended amount.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Nutrients to get more of: Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium.",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-more2",
+   "claim": "Americans generally do not get the recommended amount of these.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "are nutrients on the label that Americans generally do not get the recommended amount of",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-footnote",
+   "claim": "The bottom footnote explains the %DV and gives the calorie figure used for general nutrition advice.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "The bottom section contains a footnote that explains the % Daily Value and gives the number of calories used for general nutrition advice",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-direction",
+   "claim": "Choose foods higher in %DV for fiber, vitamin D, calcium, iron, potassium and lower in saturated fat, sodium, added sugars.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Higher in %DV for Dietary Fiber, Vitamin D, Calcium, Iron, and Potassium Lower in %DV for Saturated Fat, Sodium, and Added Sugars",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-compare",
+   "claim": "To compare foods, make sure the serving size is the same, then choose the one higher in nutrients to get more of and lower in nutrients to get less of.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Use %DV to compare food products (remember to make sure the serving size is the same) and more often choose products that are higher in nutrients you want to get more of and lower in nutrients you want to get less of",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-claims",
+   "claim": "Compare %DVs to tell claims like light, low and reduced apart; no need to memorise definitions.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Simply compare %DVs in each food product to see which one is higher or lower in a particular nutrient. There is no need to memorize definitions",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-lasagna1",
+   "claim": "One serving of the sample lasagna has 4.5 grams of saturated fat, 23 percent DV; two servings have 9 grams, 46 percent DV.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Saturated Fat 4.5g 23% 9g 46%",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-lasagna2",
+   "claim": "In the sample, one serving gives 25% DV of calcium and 14% DV of dietary fiber.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Dietary Fiber 4g 14% 8g 29%",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  },
+  {
+   "id": "fda-lasagna3",
+   "claim": "Calcium 25% DV per serving in the sample.",
+   "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label",
+   "title": "How to Understand and Use the Nutrition Facts Label",
+   "publisher": "U.S. Food and Drug Administration",
+   "year": null,
+   "quote": "Calcium 320mg 25% 640mg 50%",
+   "kind": "web",
+   "author": "U.S. Food and Drug Administration"
+  }
+ ]
+}

@@ -20,7 +20,8 @@ if (await p.evaluate(()=>!!window.__va)) {
 }
 // targets: [name, y]
 const targets = await p.evaluate(()=>{const t=[['hero',0]];const vh=innerHeight;
-  document.querySelectorAll('.steps-sec').forEach((s,i)=>{s.querySelectorAll('.step').forEach((st,j)=>{const r=st.getBoundingClientRect();t.push([`s${i+1}-${j+1}`,scrollY+r.top+r.height/2-vh/2])})});
+  // a step card counts as current at mid-screen, or on phones at the middle of the space under the pinned picture (story.js refY)
+  document.querySelectorAll('.steps-sec').forEach((s,i)=>{const g=s.querySelector('.stage'),gt=g?parseFloat(getComputedStyle(g).top)||0:0,ry=innerWidth<=860&&g?Math.max(vh*.5,(gt+g.offsetHeight+vh)/2):vh*.5;s.querySelectorAll('.step').forEach((st,j)=>{const r=st.getBoundingClientRect();t.push([`s${i+1}-${j+1}`,scrollY+r.top+r.height/2-ry])})});
   const tl=document.querySelector('.tl-sec');if(tl){const r=tl.getBoundingClientRect(),y0=scrollY+r.top;[0.1,0.35,0.6,0.97].forEach(f=>t.push([`tl-${f}`,y0+f*(r.height-vh)]))}
   const c=document.querySelector('.cmp-sec');if(c)t.push(['cmp',scrollY+c.getBoundingClientRect().top+120]);
   const f=document.querySelector('.fin-sec');if(f){t.push(['fin-a',scrollY+f.getBoundingClientRect().top-vh*0.4]);t.push(['fin',scrollY+f.getBoundingClientRect().top+40])}

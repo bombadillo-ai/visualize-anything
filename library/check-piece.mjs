@@ -9,7 +9,8 @@
 //   - the timing rule broken: in a steps section with n cards, card k is centred at p = (k + 0.5) / n, so a motion that
 //     starts in step k must finish by (k + 0.45) / n (fails if still moving when the card is centred; warns in between)
 //   - the built artifact over the size budget (900 KB)
-// And warns on labels rendered smaller than 7 px on the phone. Exit code 1 if anything fails.
+// And warns on labels rendered smaller than 7 px on the phone, and (story and mixed) on any step whose pinned picture has
+// under 80% of its labels in view at 9 px or more on a 390 × 844 phone (lib/phone-labels.mjs). Exit code 1 if anything fails.
 // Page styles other than the scrolling story (library/STYLES.md) also get:
 //   - every sentence of the text's document.md present with scripts OFF (a style variant reads its base text's document)
 //   - no sideways overflow on the phone (unless <html data-sideways>), the Motion switch present, outside links only
@@ -23,6 +24,7 @@ import { readFileSync, statSync, existsSync, mkdirSync, writeFileSync } from 'fs
 import { dirname, join, resolve } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { launch, workspace, pieceDir } from './lib/env.mjs';
+import { phoneLabels } from './lib/phone-labels.mjs';
 
 const args = process.argv.slice(2);
 const id = args.find((a) => !a.startsWith('--'));
@@ -89,7 +91,7 @@ for (const [w, h, name] of [[1440, 900, 'desktop'], [390, 844, 'phone']]) {
     });
     // motions that do nothing (from = to): usually a mistake that leaves something visible too early
     out.noop = [];
-    document.querySelectorAll('.k').forEach((el) => { const st = el.getAttribute('style') || ''; const g = (k) => (st.match(new RegExp('--' + k + ':([-\\d.]+)')) || [])[1];
+    document.querySelectorAll('.k').forEach((el) => { const st = el.getAttribute('style') || ''; const g = (k) => (st.match(new RegExp('--' + k + ':\\s*([-\\d.]+)')) || [])[1];
       if (['x', 'y', 'r', 's', 'sx', 'o'].every((k) => g(k + '0') === g(k + '1'))) { const sec = el.closest('section,header'); out.noop.push(((sec && sec.querySelector('h2,h1')?.textContent) || '').trim().slice(0, 40)); } });
     // cards: start with a capital (or a quote/number) and don't end mid-sentence
     out.cards = [];
@@ -101,7 +103,7 @@ for (const [w, h, name] of [[1440, 900, 'desktop'], [390, 844, 'phone']]) {
       const n = sec.querySelectorAll('.step').length; const where = (sec.querySelector('h2')?.textContent || '').trim().slice(0, 40);
       if (!n) return;
       sec.querySelectorAll('.stage .k, .stage .dw').forEach((el) => {
-        const st = el.getAttribute('style') || ''; const a = parseFloat((st.match(/--a:([\d.]+)/) || [])[1]), b = parseFloat((st.match(/--b:([\d.]+)/) || [])[1]);
+        const st = el.getAttribute('style') || ''; const a = parseFloat((st.match(/--a:\s*([\d.]+)/) || [])[1]), b = parseFloat((st.match(/--b:\s*([\d.]+)/) || [])[1]);
         if (!(b > a)) return;
         // a motion that starts just before a card's window belongs to that card
         const k = Math.min(n - 1, Math.max(0, Math.floor((a + 0.04) * n))), soft = (k + 0.45) / n + 0.006, hard = (k + 0.5) / n + 0.004;
@@ -251,6 +253,23 @@ if (style !== 'story') {
         if (reset === 'none') fail('checklist: no reset button ([data-reset])'); else if (reset === 'kept') fail('checklist: reset leaves the tick');
       }
     }
+    // styles that remember the reader (styles.json saves: true; the checklist has its own test above): a mark survives a reload
+    if (meta.saves && style !== 'checklist' && name === 'desktop') {
+      const marked = () => p.evaluate(() => { const b = document.querySelector('[data-mark]'); return !!b && (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-checked') === 'true'); });
+      if (!(await p.$('[data-mark]'))) fail(`${style}: no markable controls ([data-mark]) though the style saves the reader's marks`);
+      else {
+        await p.evaluate(() => { const r = document.querySelector('[data-reset]'); if (r) r.click(); });
+        await new Promise((r) => setTimeout(r, 200));
+        await p.evaluate(() => { const b = document.querySelector('[data-mark]'); b.scrollIntoView({ block: 'center' }); b.click(); });
+        await new Promise((r) => setTimeout(r, 400));
+        if (!(await marked())) fail(`${style}: clicking the first [data-mark] doesn't set aria-pressed/aria-checked to "true"`);
+        await p.reload({ waitUntil: 'networkidle0' }); await new Promise((r) => setTimeout(r, 600));
+        if (!(await marked())) fail(`${style}: a mark is lost after a reload`);
+        const r = await p.evaluate(() => { const r = document.querySelector('[data-reset]'); if (!r) return 'none'; r.click(); return 'ok'; });
+        await new Promise((r) => setTimeout(r, 300));
+        if (r === 'none') fail(`${style}: no reset button ([data-reset])`); else if (await marked()) fail(`${style}: reset leaves the mark`);
+      }
+    }
     await p.close();
   }
   // the pamphlet prints
@@ -278,6 +297,11 @@ async function diff(a, b) {
   await p.close(); return r;
 }
 
+// pinned pictures on a phone (recipe v4.1): each step's labels in view must mostly read at 9 px or more
+if (style === 'story' || style === 'mixed') {
+  const r = await phoneLabels(browser, pathToFileURL(page).href, [[390, 844]]);
+  for (const sz of r.sizes) for (const st of sz.steps) if (!st.ok) warn(`phone: “${st.head}” step ${st.step + 1}: ${st.small} of ${st.n} labels under 9 px (${st.ex.join(', ')})`);
+}
 await browser.close();
 
 if (asJson) console.log(JSON.stringify({ id, pass: !fails.length, fails, warns }, null, 1));

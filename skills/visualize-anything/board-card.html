@@ -1,9 +1,15 @@
-<h2 class="sr-only">The Visualize Anything board card: the proposed style and look, the picture for each section, three sliders, a memes switch, and a build button.</h2>
+<h2 class="sr-only">The Visualize Anything board card: the proposed page style with two alternatives and their odds, the look, the picture for each section, three sliders, a memes switch, and a build button.</h2>
 <div style="background:var(--bg-neutral);border-radius:12px;padding:1rem">
 <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
 <div><p style="margin:0;font-size:13px;color:var(--text-secondary)">{{READ_LINE}}</p><p style="margin:2px 0 0;font-size:18px;font-weight:500">Here's what I'd make</p></div>
-<span id="st" style="background:var(--bg-accent);color:var(--text-accent);font-size:12px;padding:4px 12px;border-radius:var(--radius)">{{STYLE}}</span></div>
+<span id="st" style="background:var(--bg-accent);color:var(--text-accent);font-size:12px;padding:4px 12px;border-radius:var(--radius)">{{STYLE_1_NAME}}</span></div>
+<p style="margin:12px 0 4px;font-size:14px"><span style="color:var(--text-secondary)">Style:</span> <span id="sw">{{STYLE_1_WHY}}</span></p>
+<div id="styles" role="group" aria-label="Page style" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px">
+<button type="button" class="sc" data-name="{{STYLE_1_NAME}}" data-why="{{STYLE_1_WHY}}" aria-pressed="true" style="height:auto;padding:8px 6px;text-align:left;border-radius:var(--radius)"><span style="display:block;font-size:13px;font-weight:500">{{STYLE_1_NAME}}</span><span style="display:block;height:6px;border-radius:3px;background:var(--bg-neutral);margin:6px 0 3px;overflow:hidden"><span style="display:block;height:6px;width:{{STYLE_1_PCT}}%;background:var(--border-accent)"></span></span><span style="font-size:12px;color:var(--text-secondary)">{{STYLE_1_PCT}}% fit</span></button>
+<button type="button" class="sc" data-name="{{STYLE_2_NAME}}" data-why="{{STYLE_2_WHY}}" aria-pressed="false" style="height:auto;padding:8px 6px;text-align:left;border-radius:var(--radius)"><span style="display:block;font-size:13px;font-weight:500">{{STYLE_2_NAME}}</span><span style="display:block;height:6px;border-radius:3px;background:var(--bg-neutral);margin:6px 0 3px;overflow:hidden"><span style="display:block;height:6px;width:{{STYLE_2_PCT}}%;background:var(--border-accent)"></span></span><span style="font-size:12px;color:var(--text-secondary)">{{STYLE_2_PCT}}% fit</span></button>
+<button type="button" class="sc" data-name="{{STYLE_3_NAME}}" data-why="{{STYLE_3_WHY}}" aria-pressed="false" style="height:auto;padding:8px 6px;text-align:left;border-radius:var(--radius)"><span style="display:block;font-size:13px;font-weight:500">{{STYLE_3_NAME}}</span><span style="display:block;height:6px;border-radius:3px;background:var(--bg-neutral);margin:6px 0 3px;overflow:hidden"><span style="display:block;height:6px;width:{{STYLE_3_PCT}}%;background:var(--border-accent)"></span></span><span style="font-size:12px;color:var(--text-secondary)">{{STYLE_3_PCT}}% fit</span></button>
+</div>
 <p id="why" style="margin:12px 0 4px;font-size:14px"><span style="color:var(--text-secondary)">Look:</span> <span id="lk">{{LOOK_1_NAME}}</span>. <span id="wy">{{LOOK_1_WHY}}</span></p>
 <div id="looks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0">
 <button type="button" class="lc" data-name="{{LOOK_1_NAME}}" data-why="{{LOOK_1_WHY}}" aria-pressed="true" style="height:auto;padding:8px;text-align:center;border-radius:var(--radius)">{{LOOK_1_SVG}}<span style="display:block;margin-top:4px;font-size:12px">{{LOOK_1_NAME}}</span></button>
@@ -31,7 +37,10 @@ var mt=$('mt');mt.addEventListener('click',function(){var on=mt.getAttribute('ar
 var lcs=[].slice.call(document.querySelectorAll('.lc'));
 function pick(b){lcs.forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',String(on));x.style.border=on?'2px solid var(--border-accent)':'0.5px solid var(--border)'});$('lk').textContent=b.dataset.name;$('wy').textContent=b.dataset.why}
 lcs.forEach(function(b){b.addEventListener('click',function(){pick(b)})});pick(lcs[0]);
-function state(){var l=document.querySelector('.lc[aria-pressed=true]');return 'style '+$('st').textContent+', look: '+l.dataset.name+', Art '+$('a').value+', Creativity '+$('c').value+', Motion '+$('m').value+', Tone '+$('t').value+', memes '+(mt.getAttribute('aria-pressed')==='true'?'on':'off')}
+var scs=[].slice.call(document.querySelectorAll('.sc')),proposed=scs[0].dataset.name;
+function pickS(b){scs.forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',String(on));x.style.border=on?'2px solid var(--border-accent)':'0.5px solid var(--border)'});$('st').textContent=b.dataset.name;$('sw').textContent=b.dataset.why}
+scs.forEach(function(b){b.addEventListener('click',function(){pickS(b)})});pickS(scs[0]);
+function state(){var l=document.querySelector('.lc[aria-pressed=true]'),sn=$('st').textContent;return 'style '+sn+(sn!==proposed?' (the card proposed '+proposed+')':'')+', look: '+l.dataset.name+', Art '+$('a').value+', Creativity '+$('c').value+', Motion '+$('m').value+', Tone '+$('t').value+', memes '+(mt.getAttribute('aria-pressed')==='true'?'on':'off')}
 $('go').addEventListener('click',function(){sendPrompt('Build it with these settings: '+state()+'.')});
 $('chg').addEventListener('click',function(){sendPrompt('I want to change something on the board card (now: '+state()+'): ')});
 </script>
